@@ -19,6 +19,7 @@ The site is built step by step from a numbered plan. Each session gets one subst
 - **GSAP** (incl. ScrollTrigger, Flip, etc. from the `gsap` package) for all animation. No second animation library.
 - `lucide-react` for icons (1.75 stroke).
 - Fonts self-hosted with Fontsource: Space Grotesk, Inter, JetBrains Mono.
+- Fonts: display = "Space Grotesk Variable", sans = "Inter Variable", mono = "JetBrains Mono Variable" (Fontsource names; tokens.json uses the plain family names).
 - Single page, anchor navigation (`#work`, `#about`, …). **No router.**
 - No UI component library. All components hand-built.
 - Later steps only (do not install until asked): three / @react-three/fiber / @react-three/drei, cmdk.
