@@ -65,4 +65,4 @@ docs/            design system, spec, mockups (read-only reference)
 ## Progress
 
 Current part: **Part 1 — foundation and first screen**.
-Completed substeps: substeps till 2.2 have been completed
+Completed substeps: substeps till 2.3 have been completed

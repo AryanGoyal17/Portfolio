@@ -9,6 +9,22 @@
       content="Aryan Goyal — AI &amp; Data Science student building ML systems. [description]"
     />
     <meta name="theme-color" content="#0b0d10" />
+    <!-- Set the theme before first paint (no flash). Dark is the brand default;
+         the OS preference is intentionally not followed. Colours = tokens.json `bg`. -->
+    <script>
+      (function () {
+        var theme = 'dark';
+        try {
+          var stored = localStorage.getItem('theme');
+          if (stored === 'light' || stored === 'dark') theme = stored;
+        } catch (e) {
+          /* storage blocked: keep default */
+        }
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f7f9fa' : '#0b0d10');
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>

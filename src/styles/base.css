@@ -54,6 +54,21 @@
   }
 }
 
+/*
+ * Theme switch (ThemeToggle): the circular reveal is animated from JS, because its
+ * centre is the button. Here the default cross-fade is switched off, and the body
+ * colour transition is paused so the new snapshot shows the final colours.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root[data-theme-transition] body {
+  transition: none;
+}
+
 /* Page container: 1200px max (padding included), gutters 20 / 24 / 32px. */
 @utility container-page {
   max-width: var(--container-max);
