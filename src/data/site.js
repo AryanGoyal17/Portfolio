@@ -1,0 +1,59 @@
+// Site-wide copy for the portfolio. Edit the text values below to change what the page says;
+// components read from here, so no component code needs to change. Keep `[placeholder]` text
+// until the real value is known. Intro parts render in order: `text` parts are plain copy,
+// `highlight` parts get a detection box with the tag "{label} {confidence}" and link to
+// `#project-{projectId}` (the id must match a project in projects.js).
+
+export const site = {
+  name: 'Aryan Goyal',
+  shortName: 'ag',
+  role: 'AI & Data Science student',
+  availability: 'Open to ML / AI internships · [Summer 2027]',
+  headline: 'Building ML systems that see, sense and ship. [headline]',
+  intro: [
+    {
+      type: 'text',
+      text: "I'm Aryan, a 2nd-year AI & Data Science student at Thapar. I work on ",
+    },
+    {
+      type: 'highlight',
+      text: 'first-author EEG research',
+      label: 'research',
+      confidence: 0.99,
+      projectId: 'eeg',
+    },
+    { type: 'text', text: ', ' },
+    {
+      type: 'highlight',
+      text: 'detection for a rescue drone',
+      label: 'vision',
+      confidence: 0.97,
+      projectId: 'nidar',
+    },
+    { type: 'text', text: ' and ' },
+    {
+      type: 'highlight',
+      text: 'shipped web platforms',
+      label: 'product',
+      confidence: 0.94,
+      projectId: 'ctf',
+    },
+    { type: 'text', text: '.' },
+  ],
+  facts: [
+    { label: 'Degree', value: 'B.E. AI & Data Science' },
+    { label: 'School', value: "TIET Patiala · '29" },
+    { label: 'Focus', value: 'Vision · signals · applied ML' },
+    { label: 'Core stack', value: 'Python · PyTorch · React' },
+    { label: 'Based in', value: 'Patiala, India · IST' },
+  ],
+  photo: null,
+  photoAlt: 'Aryan Goyal',
+  contact: {
+    heading: 'Hiring for an ML internship?',
+    line: 'I reply within a day. [email]',
+  },
+  footer: {
+    builtWith: 'Built with React, Vite and GSAP',
+  },
+};
