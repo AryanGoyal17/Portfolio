@@ -1,1 +1,136 @@
 @import 'tailwindcss';
+@import './tokens.css';
+@import './base.css';
+
+/*
+ * Maps the generated variables in tokens.css (from docs/design-system/tokens.json)
+ * to Tailwind theme names. `inline` makes utilities reference var(--token) directly,
+ * so they follow the active [data-theme]. Tailwind's default spacing scale (4px base)
+ * and breakpoints (sm 640, md 768, lg 1024, xl 1280) are kept on purpose.
+ */
+@theme inline {
+  /* Remove the default palette so only our tokens exist. */
+  --color-*: initial;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-border: var(--accent-border);
+  --color-detect-candidate: var(--detect-candidate);
+  --color-dot-grid: var(--dot-grid);
+  --color-focus-ring: var(--focus-ring);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-pill: var(--radius-pill);
+
+  --shadow-glow-scan: var(--glow-scan);
+  --shadow-overlay: var(--shadow-overlay);
+}
+
+/*
+ * Type styles: one utility per style in tokens.json type.groups.
+ * Family comes from the font variables; size, line-height, weight and
+ * letter-spacing are copied from tokens.json (keep them in sync by hand).
+ */
+
+/* Display group (family: display) */
+@utility text-display-xl {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 35px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+
+  @media (width >= theme(--breakpoint-sm)) {
+    font-size: 56px;
+    line-height: 59px;
+  }
+}
+
+@utility text-heading-1 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 700;
+}
+
+@utility text-heading-2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
+}
+
+@utility text-heading-3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+}
+
+/* Text group (family: sans) */
+@utility text-body-l {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+}
+
+@utility text-body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+
+@utility text-body-s {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+}
+
+@utility text-label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+/* Mono group (family: mono) */
+@utility text-mono-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+@utility text-mono-s {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+}
+
+@utility text-detect-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+}

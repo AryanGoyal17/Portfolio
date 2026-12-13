@@ -65,4 +65,4 @@ docs/            design system, spec, mockups (read-only reference)
 ## Progress
 
 Current part: **Part 1 — foundation and first screen**.
-Completed substeps: (update this line at the end of each substep, e.g. "0.1, 1.1, 1.2")
+Completed substeps: substeps till 2.2 have been completed

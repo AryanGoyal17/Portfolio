@@ -9,6 +9,10 @@ import Footer from '@/sections/Footer.jsx';
 function App() {
   return (
     <div id="top">
+      {/* TEMP (2.2): theme proof, remove in 2.5 */}
+      <p className="bg-surface text-text-secondary text-heading-2 font-display">
+        Theme proof — remove in 2.5
+      </p>
       <Navbar />
       <main id="main" tabIndex={-1}>
         <Hero />

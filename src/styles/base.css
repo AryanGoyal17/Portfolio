@@ -1,0 +1,70 @@
+/*
+ * Base styles. Imported last from index.css, after Tailwind and the tokens.
+ * Element rules sit in @layer base, so Tailwind utilities can still override them.
+ */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 24px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition:
+      background-color var(--dur-base) var(--ease-standard),
+      color var(--dur-base) var(--ease-standard);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--accent-subtle);
+    color: var(--text);
+  }
+
+  /* Anchor targets stop below the sticky navbar. */
+  section[id],
+  main[id] {
+    scroll-margin-top: calc(var(--nav-height) + 16px);
+  }
+
+  /* Reduced motion: no smooth scroll, and animations/transitions effectively instant. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Page container: 1200px max (padding included), gutters 20 / 24 / 32px. */
+@utility container-page {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 20px;
+
+  @media (width >= theme(--breakpoint-sm)) {
+    padding-inline: var(--space-5);
+  }
+
+  @media (width >= theme(--breakpoint-lg)) {
+    padding-inline: var(--space-6);
+  }
+}
