@@ -71,3 +71,8 @@ Completed substeps: substeps till 2.4 have been completed
 - If a dev server is already running at http://localhost:5173, verify each substep's Check items in a new Chrome tab with Claude in Chrome. Do not start another dev server.
 - Only open localhost. Report what you saw and anything that looks wrong. Do not change code during a visual check unless asked.
 - If no dev server is running, skip the visual check and say so.
+
+## Progress tracking
+- At the end of every substep, after lint and build pass, update the "Completed substeps" line in this file to include the substep you just finished (for example "through 4.1"). Change nothing else in this file.
+- This applies to every substep, even if the substep prompt doesn't mention it.
+- Never run git add, commit or push.
