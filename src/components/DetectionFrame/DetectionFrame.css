@@ -1,0 +1,156 @@
+/*
+ * DetectionFrame: corner brackets + optional tag around a target.
+ * Spec: docs/design-system/components/DetectionFrame.md and the "detection motif"
+ * section of docs/design-system/README.md. Geometry follows the reference mockup:
+ * tag sits 1px above the top-left corner; with radius "lg" the corners sit
+ * one bracket-weight outside the card's padding box and follow its 12px radius.
+ *
+ * In @layer components so Tailwind utilities passed through className can override.
+ */
+
+@layer components {
+  .detect-frame {
+    /* Arm length (the bracketSize prop overrides it inline) and corner offset. */
+    --df-arm: var(--bracket-size);
+    --df-outset: 0px;
+    --df-tag-inset: 0px;
+
+    position: relative;
+  }
+
+  .detect-frame--inline {
+    padding: 2px 6px;
+    white-space: nowrap;
+  }
+
+  .detect-frame--block {
+    display: block;
+  }
+
+  .detect-frame--radius-lg {
+    --df-outset: var(--bracket-weight);
+  }
+
+  /* Bracket layer: holds the four corners so they can scale together from the centre. */
+  .detect-frame__brackets {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transform-origin: center;
+  }
+
+  .detect-frame__corner {
+    position: absolute;
+    width: var(--df-arm);
+    height: var(--df-arm);
+    border: 0 solid var(--accent);
+  }
+
+  .detect-frame__corner[data-detect-corner='tl'] {
+    top: calc(-1 * var(--df-outset));
+    left: calc(-1 * var(--df-outset));
+    border-top-width: var(--bracket-weight);
+    border-left-width: var(--bracket-weight);
+  }
+
+  .detect-frame__corner[data-detect-corner='tr'] {
+    top: calc(-1 * var(--df-outset));
+    right: calc(-1 * var(--df-outset));
+    border-top-width: var(--bracket-weight);
+    border-right-width: var(--bracket-weight);
+  }
+
+  .detect-frame__corner[data-detect-corner='bl'] {
+    bottom: calc(-1 * var(--df-outset));
+    left: calc(-1 * var(--df-outset));
+    border-bottom-width: var(--bracket-weight);
+    border-left-width: var(--bracket-weight);
+  }
+
+  .detect-frame__corner[data-detect-corner='br'] {
+    bottom: calc(-1 * var(--df-outset));
+    right: calc(-1 * var(--df-outset));
+    border-bottom-width: var(--bracket-weight);
+    border-right-width: var(--bracket-weight);
+  }
+
+  .detect-frame--radius-lg .detect-frame__corner[data-detect-corner='tl'] {
+    border-top-left-radius: var(--radius-lg);
+  }
+
+  .detect-frame--radius-lg .detect-frame__corner[data-detect-corner='tr'] {
+    border-top-right-radius: var(--radius-lg);
+  }
+
+  .detect-frame--radius-lg .detect-frame__corner[data-detect-corner='bl'] {
+    border-bottom-left-radius: var(--radius-lg);
+  }
+
+  .detect-frame--radius-lg .detect-frame__corner[data-detect-corner='br'] {
+    border-bottom-right-radius: var(--radius-lg);
+  }
+
+  /* Tag: above the top-left corner. Type comes from the text-detect-tag utility. */
+  .detect-frame__tag {
+    position: absolute;
+    bottom: calc(100% + 1px + var(--df-outset));
+    left: var(--df-tag-inset);
+    padding: 1px 5px;
+    background-color: var(--accent);
+    color: var(--on-accent);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  /* Candidate: dashed box drawn on top (no layout shift), tag as plain muted text. */
+  .detect-frame--candidate::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px dashed var(--detect-candidate);
+    pointer-events: none;
+  }
+
+  .detect-frame--candidate.detect-frame--radius-lg::after {
+    border-radius: var(--radius-lg);
+  }
+
+  .detect-frame--candidate .detect-frame__tag {
+    padding-inline: 0;
+    background-color: transparent;
+    color: var(--text-muted);
+  }
+
+  /* Interactive: brackets and tag hidden until hover or focus inside, then snap in. */
+  .detect-frame--interactive .detect-frame__brackets,
+  .detect-frame--interactive .detect-frame__tag {
+    opacity: 0;
+    transition:
+      opacity var(--dur-fast) var(--ease-snap),
+      transform var(--dur-fast) var(--ease-snap);
+  }
+
+  .detect-frame--interactive .detect-frame__brackets {
+    transform: scale(1.15);
+  }
+
+  .detect-frame--interactive:hover .detect-frame__brackets,
+  .detect-frame--interactive:focus-within .detect-frame__brackets {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .detect-frame--interactive:hover .detect-frame__tag,
+  .detect-frame--interactive:focus-within .detect-frame__tag {
+    opacity: 1;
+  }
+
+  /* Reduced motion: no scale, just show the locked state. */
+  @media (prefers-reduced-motion: reduce) {
+    .detect-frame--interactive .detect-frame__brackets,
+    .detect-frame--interactive:hover .detect-frame__brackets,
+    .detect-frame--interactive:focus-within .detect-frame__brackets {
+      transform: none;
+    }
+  }
+}

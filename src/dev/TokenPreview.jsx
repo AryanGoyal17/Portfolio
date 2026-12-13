@@ -1,5 +1,8 @@
 import { useSyncExternalStore } from 'react';
 import ThemeToggle from '@/components/ThemeToggle/ThemeToggle.jsx';
+import DetectionFrame from '@/components/DetectionFrame/DetectionFrame.jsx';
+import { site } from '@/data/site.js';
+import { featuredProjects } from '@/data/projects.js';
 
 /*
  * Dev-only token preview. Opened with /?tokens when running `npm run dev`
@@ -163,6 +166,78 @@ function RadiusSamples() {
   );
 }
 
+function Sample({ label, children }) {
+  return (
+    <div className="bg-surface-sunken border-border rounded-md border p-5">
+      <p className="text-mono-s text-text-muted mb-8">{label}</p>
+      {children}
+    </div>
+  );
+}
+
+function DetectionFrameSamples() {
+  const highlight = site.intro.find((part) => part.type === 'highlight');
+  const project = featuredProjects[0];
+
+  return (
+    <>
+      <h3 className="text-heading-3 text-text mb-4">DetectionFrame</h3>
+      <div className="grid gap-4 md:grid-cols-2">
+        <Sample label="inline · locked · tag">
+          <p className="text-body-l text-text-secondary">
+            I work on{' '}
+            <DetectionFrame
+              tag={highlight.label}
+              confidence={highlight.confidence}
+              className="text-text font-semibold"
+            >
+              {highlight.text}
+            </DetectionFrame>
+            .
+          </p>
+        </Sample>
+
+        <Sample label="block · candidate">
+          <DetectionFrame
+            variant="block"
+            state="candidate"
+            confidence={0.31}
+            className="h-24 w-40"
+          />
+        </Sample>
+
+        <Sample label="block · locked · tag">
+          <DetectionFrame
+            variant="block"
+            tag="person"
+            confidence={0.99}
+            className="bg-surface-raised h-24 w-40 rounded-sm"
+          />
+        </Sample>
+
+        <Sample label="interactive · radius lg · hover or tab into the card">
+          <DetectionFrame
+            as="article"
+            variant="block"
+            radius="lg"
+            interactive
+            tag="project"
+            confidence={0.98}
+            tagInset={12}
+            className="bg-surface border-border hover:border-accent-border focus-within:border-accent-border rounded-lg border p-5 transition-colors duration-(--dur-fast) ease-(--ease-standard)"
+          >
+            <h4 className="text-heading-3 text-text">{project.title}</h4>
+            <p className="text-body-s text-text-secondary mt-2">{project.description}</p>
+            <a href={`#project-${project.id}`} className="text-label text-accent mt-3 inline-block">
+              Case study
+            </a>
+          </DetectionFrame>
+        </Sample>
+      </div>
+    </>
+  );
+}
+
 function TokenPreview() {
   const theme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot);
 
@@ -201,11 +276,8 @@ function TokenPreview() {
       </Section>
 
       <Section title="Components">
-        <div
-          id="components"
-          className="border-border-strong text-text-muted rounded-md border border-dashed p-6"
-        >
-          <p className="text-mono-s">Later substeps add component samples here.</p>
+        <div id="components">
+          <DetectionFrameSamples />
         </div>
       </Section>
     </div>
