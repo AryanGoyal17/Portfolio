@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scan behaviour storyboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.dots{background-color:#0F1318;background-image:radial-gradient(#26303A 1px,transparent 1px);background-size:16px 16px}
+.box{position:relative}
+.c{position:absolute;width:8px;height:8px;border-color:#5EEAD4;border-style:solid}
+.tl{top:0;left:0;border-width:2px 0 0 2px}.tr{top:0;right:0;border-width:2px 2px 0 0}
+.bl{bottom:0;left:0;border-width:0 0 2px 2px}.br{bottom:0;right:0;border-width:0 2px 2px 0}
+.tag{position:absolute;top:-17px;left:0;background:#5EEAD4;color:#0B0D10;font-family:'JetBrains Mono',monospace;font-size:9.5px;padding:1px 4px;white-space:nowrap}
+</style>
+</helmet>
+<div style="width: 1440px; height: 820px; box-sizing: border-box; background: #0B0D10; color: #E6EAEE; font-family: Inter, sans-serif; padding: 56px; display: flex; flex-direction: column; gap: 36px">
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px">How the scan behaves</h1>
+    <p style="margin: 0; font-size: 16px; color: #A3ADB8">The model "finds" what you want a recruiter to notice. It runs once, settles fast, and never gets in the way of reading.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5EEAD4">01 · Scan — on load, once</p>
+      <div class="dots" style="height: 230px; border: 1px solid #1F252C; border-radius: 10px; position: relative; overflow: hidden">
+        <div style="position: absolute; left: 24px; top: 36px; width: 70%; height: 18px; background: #222A33; border-radius: 3px"></div>
+        <div style="position: absolute; left: 24px; top: 64px; width: 55%; height: 18px; background: #222A33; border-radius: 3px"></div>
+        <div style="position: absolute; left: 24px; top: 108px; width: 80%; height: 10px; background: #1A2028; border-radius: 3px"></div>
+        <div style="position: absolute; left: 24px; top: 126px; width: 74%; height: 10px; background: #1A2028; border-radius: 3px"></div>
+        <div style="position: absolute; left: 24px; top: 144px; width: 60%; height: 10px; background: #1A2028; border-radius: 3px"></div>
+        <div style="position: absolute; left: 18%; top: 100px; width: 26%; height: 26px; border: 1px dashed #39434E"><span style="position: absolute; top: -15px; left: 0; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #6B7682">0.31</span></div>
+        <div style="position: absolute; left: 52%; top: 136px; width: 24%; height: 26px; border: 1px dashed #39434E"><span style="position: absolute; top: -15px; left: 0; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #6B7682">0.52</span></div>
+        <div style="position: absolute; left: 0; right: 0; top: 118px; height: 1px; background: #5EEAD4; box-shadow: 0 0 12px #5EEAD4"></div>
+      </div>
+      <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #C9D1D9">A thin line sweeps the hero top to bottom once (about 1.2 s). Faint dashed candidate boxes flicker at low confidence. Text is readable the whole time.</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5EEAD4">02 · Lock — highlights found</p>
+      <div class="dots" style="height: 230px; border: 1px solid #1F252C; border-radius: 10px; position: relative; overflow: hidden">
+        <div style="position: absolute; left: 24px; top: 36px; width: 70%; height: 18px; background: #222A33; border-radius: 3px"></div>
+        <div style="position: absolute; left: 24px; top: 64px; width: 55%; height: 18px; background: #222A33; border-radius: 3px"></div>
+        <div style="position: absolute; left: 24px; top: 126px; width: 80%; height: 10px; background: #1A2028; border-radius: 3px"></div>
+        <div style="position: absolute; left: 24px; top: 176px; width: 62%; height: 10px; background: #1A2028; border-radius: 3px"></div>
+        <div class="box" style="position: absolute; left: 20px; top: 118px; width: 34%; height: 26px"><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span><span class="tag">research 0.99</span></div>
+        <div class="box" style="position: absolute; left: 52%; top: 118px; width: 36%; height: 26px"><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span><span class="tag">vision 0.97</span></div>
+        <div class="box" style="position: absolute; left: 20px; top: 168px; width: 40%; height: 26px"><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span><span class="tag">product 0.94</span></div>
+      </div>
+      <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #C9D1D9">Boxes snap onto three highlight phrases, 150 ms apart; each label counts up to its confidence. The detection log beside the hero fills in, and each row links to that project.</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5EEAD4">03 · Hover — follows attention</p>
+      <div class="dots" style="height: 230px; border: 1px solid #1F252C; border-radius: 10px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 0 20px">
+        <div style="width: 30%; height: 120px; background: #161B21; border: 1px solid #1F252C; border-radius: 8px"></div>
+        <div class="box" style="width: 30%; height: 120px; background: #161B21; border: 1px solid #2E4A45; border-radius: 8px"><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span><span class="tag">project 0.98</span></div>
+        <div style="width: 30%; height: 120px; background: #161B21; border: 1px solid #1F252C; border-radius: 8px"></div>
+        <svg aria-hidden="true" width="20" height="22" viewBox="0 0 20 22" style="position: absolute; left: 54%; top: 58%"><path d="M2 2 L2 18 L6.5 14 L10 21 L13 19.5 L9.5 12.8 L15.5 12.5 Z" fill="#E6EAEE" stroke="#0B0D10" stroke-width="1.2"></path></svg>
+      </div>
+      <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #C9D1D9">The cursor stays normal. Hovering a card or highlight snaps corner brackets to it with a short label; they release on mouse-out. Keyboard focus gets the same frame.</p>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid #1F252C; border-radius: 12px; overflow: hidden">
+    <div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8B95A1">RULE 1</p><p style="margin: 0; font-size: 15px; font-weight: 500">Once per visit; later visits open on frame 02</p></div>
+    <div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; border-left: 1px solid #1F252C"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8B95A1">RULE 2</p><p style="margin: 0; font-size: 15px; font-weight: 500">One thing moves at a time</p></div>
+    <div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; border-left: 1px solid #1F252C"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8B95A1">RULE 3</p><p style="margin: 0; font-size: 15px; font-weight: 500">Never hides or delays content</p></div>
+    <div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; border-left: 1px solid #1F252C"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8B95A1">RULE 4</p><p style="margin: 0; font-size: 15px; font-weight: 500">Reduced motion shows frame 02, static</p></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Signal dark v2 — scan and detect</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#5EEAD4}a:hover{color:#99F6E4}
+.dots{background-color:#0F1318;background-image:radial-gradient(#26303A 1px,transparent 1px);background-size:18px 18px}
+.box{position:relative}
+.c{position:absolute;width:10px;height:10px;border-color:#5EEAD4;border-style:solid}
+.tl{top:0;left:0;border-width:2px 0 0 2px}.tr{top:0;right:0;border-width:2px 2px 0 0}
+.bl{bottom:0;left:0;border-width:0 0 2px 2px}.br{bottom:0;right:0;border-width:0 2px 2px 0}
+.tag{position:absolute;top:-19px;left:0;background:#5EEAD4;color:#0B0D10;font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:500;padding:1px 5px;white-space:nowrap;line-height:1.5}
+.hl{position:relative;padding:2px 6px;margin:0 2px;color:#E6EAEE;font-weight:600;white-space:nowrap}
+</style>
+</helmet>
+<div style="width: 100%; box-sizing: border-box; background: #0B0D10; color: #E6EAEE; font-family: Inter, sans-serif; padding-bottom: 80px">
+
+  <header style="border-bottom: 1px solid #1F252C">
+    <nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+      <a href="#" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #E6EAEE">
+        <span class="box" style="width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5EEAD4"><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>ag</span>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px">Aryan Goyal</span>
+      </a>
+      <div style="display: flex; align-items: center; gap: 22px; font-size: 15px">
+        <a href="#" style="color: #A3ADB8; text-decoration: none">Work</a>
+        <a href="#" style="color: #A3ADB8; text-decoration: none">About</a>
+        <a href="#" style="color: #A3ADB8; text-decoration: none">Skills</a>
+        <a href="#" style="color: #A3ADB8; text-decoration: none">Experience</a>
+        <a href="#" style="color: #A3ADB8; text-decoration: none">Contact</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <button style="height: 40px; padding: 0 12px; border: 1px solid #2A323B; border-radius: 8px; background: #12161B; color: #C9D1D9; font-family: 'JetBrains Mono', monospace; font-size: 13px; display: flex; align-items: center; gap: 8px">Search <span style="border: 1px solid #39434E; border-radius: 4px; padding: 1px 6px; font-size: 12px; color: #5EEAD4">⌘K</span></button>
+        <a href="#" style="height: 40px; padding: 0 14px; border: 1px solid #5EEAD4; border-radius: 8px; color: #5EEAD4; text-decoration: none; display: flex; align-items: center; font-weight: 600; font-size: 14px">Résumé</a>
+        <button aria-label="Switch to light mode" style="width: 44px; height: 40px; border: 1px solid #2A323B; border-radius: 8px; background: #12161B; display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9D1D9" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding: 80px 32px 56px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; row-gap: 40px; align-items: start">
+    <div style="grid-column: span 7; display: flex; flex-direction: column; gap: 26px; min-width: 0">
+      <p style="margin: 0; align-self: flex-start; display: flex; align-items: center; gap: 8px; border: 1px solid #1F3A36; background: #0F1A19; border-radius: 999px; padding: 6px 12px; font-size: 13px; color: #C9D1D9"><span style="width: 8px; height: 8px; border-radius: 50%; background: #5EEAD4"></span>Open to ML / AI internships · [Summer 2027]</p>
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 56px; line-height: 1.05; letter-spacing: -0.02em">Building ML systems that see, sense and ship. <span style="color: #8B95A1">[headline]</span></h1>
+      <p style="margin: 0; font-size: 18px; line-height: 2.5; color: #A3ADB8">I'm Aryan, a 2nd-year AI &amp; Data Science student at Thapar. I work on
+        <span class="hl box"><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span><span class="tag">research 0.99</span>first-author EEG research</span>,
+        <span class="hl box"><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span><span class="tag">vision 0.97</span>detection for a rescue drone</span> and
+        <span class="hl box"><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span><span class="tag">product 0.94</span>shipped web platforms</span>.</p>
+      <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center">
+        <a href="#" style="height: 48px; padding: 0 22px; border-radius: 8px; background: #5EEAD4; color: #0B0D10; text-decoration: none; display: flex; align-items: center; font-weight: 600">View work</a>
+        <a href="#" style="height: 48px; padding: 0 20px; border-radius: 8px; border: 1px solid #2A323B; background: #12161B; color: #E6EAEE; text-decoration: none; display: flex; align-items: center; font-weight: 600">Résumé (PDF)</a>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8B95A1">or press ⌘K to ask</span>
+      </div>
+    </div>
+
+    <div style="grid-column: span 5; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+      <div class="dots" style="border: 1px solid #1F252C; border-radius: 12px; height: 320px; position: relative; overflow: hidden">
+        <span style="position: absolute; top: 12px; left: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8B95A1">scan 03/03 · 60 fps</span>
+        <span style="position: absolute; top: 12px; right: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8B95A1">objects: 1</span>
+        <div style="position: absolute; left: 0; right: 0; top: 74%; height: 1px; background: #5EEAD4; opacity: 0.55; box-shadow: 0 0 12px #5EEAD4"></div>
+        <div style="position: absolute; left: 8%; top: 20%; width: 22%; height: 26%; border: 1px dashed #39434E"><span style="position: absolute; top: -16px; left: 0; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6B7682">0.31</span></div>
+        <div style="position: absolute; right: 7%; top: 52%; width: 20%; height: 22%; border: 1px dashed #39434E"><span style="position: absolute; top: -16px; left: 0; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6B7682">0.44</span></div>
+        <div class="box" style="position: absolute; left: 34%; top: 18%; width: 33%; height: 64%">
+          <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+          <span class="tag" style="top: -21px; font-size: 11px">person · aryan 0.99</span>
+          <div data-picture-slot style="position: absolute; inset: 8px; background: #161B21; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8B95A1">Your photo</div>
+        </div>
+      </div>
+      <div style="border: 1px solid #1F252C; border-radius: 12px; background: #12161B; padding: 6px 0; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+        <a href="#" style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; text-decoration: none; color: #C9D1D9"><span><span style="color: #5EEAD4">✓ research</span>  EEG decoding · first author</span><span style="color: #8B95A1">0.99 →</span></a>
+        <a href="#" style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; text-decoration: none; color: #C9D1D9; border-top: 1px solid #1F252C"><span><span style="color: #5EEAD4">✓ vision</span>  NIDAR survivor detection</span><span style="color: #8B95A1">0.97 →</span></a>
+        <a href="#" style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; text-decoration: none; color: #C9D1D9; border-top: 1px solid #1F252C"><span><span style="color: #5EEAD4">✓ product</span>  LEAD CTF platform</span><span style="color: #8B95A1">0.94 →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Quick facts" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 72px">
+    <dl style="margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid #1F252C; border-radius: 12px; overflow: hidden">
+      <div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 6px"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8B95A1">DEGREE</dt><dd style="margin: 0; font-size: 15px; font-weight: 500">B.E. AI &amp; Data Science</dd></div>
+      <div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; border-left: 1px solid #1F252C"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8B95A1">SCHOOL</dt><dd style="margin: 0; font-size: 15px; font-weight: 500">TIET Patiala · '29</dd></div>
+      <div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; border-left: 1px solid #1F252C"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8B95A1">FOCUS</dt><dd style="margin: 0; font-size: 15px; font-weight: 500">Vision · signals · applied ML</dd></div>
+      <div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; border-left: 1px solid #1F252C"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8B95A1">CORE STACK</dt><dd style="margin: 0; font-size: 15px; font-weight: 500">Python · PyTorch · React</dd></div>
+      <div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; border-left: 1px solid #1F252C"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8B95A1">BASED IN</dt><dd style="margin: 0; font-size: 15px; font-weight: 500">Patiala, India · IST</dd></div>
+    </dl>
+  </section>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid #1F252C; padding-bottom: 14px">
+      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700">Selected work</h2>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px">
+        <button aria-pressed="true" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #5EEAD4; background: #0F1A19; color: #5EEAD4">All</button>
+        <button aria-pressed="false" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #2A323B; background: transparent; color: #C9D1D9">Research</button>
+        <button aria-pressed="false" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #2A323B; background: transparent; color: #C9D1D9">Vision</button>
+        <button aria-pressed="false" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #2A323B; background: transparent; color: #C9D1D9">Product</button>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+      <article class="box" style="border: 1px solid #2E4A45; border-radius: 12px; background: #12161B; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+        <span class="c tl" style="top: -2px; left: -2px; border-top-left-radius: 12px"></span><span class="c tr" style="top: -2px; right: -2px; border-top-right-radius: 12px"></span><span class="c bl" style="bottom: -2px; left: -2px; border-bottom-left-radius: 12px"></span><span class="c br" style="bottom: -2px; right: -2px; border-bottom-right-radius: 12px"></span>
+        <span class="tag" style="top: -21px; left: 12px; font-size: 11px">hover · project 0.98</span>
+        <div data-picture-slot style="width: 100%; aspect-ratio: 16 / 9; background: #0F1318; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8B95A1">Pipeline figure</div>
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #8B95A1"><span style="color: #5EEAD4">run_01</span> · research · under submission</p>
+        <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; line-height: 1.3">EEG decoding of upper-limb movement</h3>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #A3ADB8">First author. Decoding arm movement from EEG to drive an exoskeleton arm. [One-line problem]</p>
+        <p style="margin: 0; font-size: 14px; color: #E6EAEE"><span style="color: #8B95A1">Result:</span> [metric, e.g. accuracy on held-out sessions]</p>
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B95A1">python · pytorch · mne</p>
+        <div style="display: flex; gap: 16px; font-size: 14px; font-weight: 600"><a href="#" style="text-decoration: none">Case study →</a><a href="#" style="text-decoration: none; color: #C9D1D9">Paper</a></div>
+      </article>
+      <article style="border: 1px solid #1F252C; border-radius: 12px; background: #12161B; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+        <div data-picture-slot style="width: 100%; aspect-ratio: 16 / 9; background: #0F1318; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8B95A1">Detection clip</div>
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #8B95A1"><span style="color: #5EEAD4">run_02</span> · vision · NIDAR 2026–27</p>
+        <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; line-height: 1.3">Survivor detection for a rescue drone</h3>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #A3ADB8">Real-time human detection on a Raspberry Pi 5 with an RGB-D camera. [One-line problem]</p>
+        <p style="margin: 0; font-size: 14px; color: #E6EAEE"><span style="color: #8B95A1">Result:</span> [metric, e.g. FPS and mAP on device]</p>
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B95A1">python · yolo · ros 2</p>
+        <div style="display: flex; gap: 16px; font-size: 14px; font-weight: 600"><a href="#" style="text-decoration: none">Case study →</a><a href="#" style="text-decoration: none; color: #C9D1D9">Code</a></div>
+      </article>
+      <article style="border: 1px solid #1F252C; border-radius: 12px; background: #12161B; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+        <div data-picture-slot style="width: 100%; aspect-ratio: 16 / 9; background: #0F1318; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8B95A1">Screenshot</div>
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #8B95A1"><span style="color: #5EEAD4">run_03</span> · product · shipped</p>
+        <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; line-height: 1.3">LEAD CTF platform</h3>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #A3ADB8">Built the platform for a campus capture-the-flag event, used live. [One-line problem]</p>
+        <p style="margin: 0; font-size: 14px; color: #E6EAEE"><span style="color: #8B95A1">Result:</span> [teams, submissions, uptime]</p>
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B95A1">react · node · supabase</p>
+        <div style="display: flex; gap: 16px; font-size: 14px; font-weight: 600"><a href="#" style="text-decoration: none">Case study →</a><a href="#" style="text-decoration: none; color: #C9D1D9">Live</a></div>
+      </article>
+    </div>
+    <a href="#" style="align-self: flex-start; font-weight: 600; font-size: 15px; text-decoration: none">All projects (7) →</a>
+  </section>
+
+  <section style="max-width: 1200px; margin: 72px auto 0; padding: 0 32px">
+    <div style="border: 1px solid #1F252C; border-radius: 12px; background: #12161B; padding: 28px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Hiring for an ML internship?</h2>
+        <p style="margin: 0; font-size: 15px; color: #A3ADB8">I reply within a day. [Email shown here]</p>
+      </div>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap">
+        <a href="#" style="height: 44px; padding: 0 18px; border-radius: 8px; background: #5EEAD4; color: #0B0D10; text-decoration: none; display: flex; align-items: center; font-weight: 600">Email me</a>
+        <a href="#" style="height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #2A323B; color: #E6EAEE; text-decoration: none; display: flex; align-items: center; font-weight: 600">Résumé</a>
+        <a href="#" style="height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #2A323B; color: #E6EAEE; text-decoration: none; display: flex; align-items: center; font-weight: 600">GitHub</a>
+        <a href="#" style="height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #2A323B; color: #E6EAEE; text-decoration: none; display: flex; align-items: center; font-weight: 600">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1840}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
