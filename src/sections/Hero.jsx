@@ -79,8 +79,12 @@ function Hero() {
   const heroRef = useRef(null);
   useHeroScan(heroRef);
 
+  // overflow-x-clip: the detection-log rows are interactive DetectionFrames whose hidden
+  // brackets rest at scale(1.15) (spec section 4), ~7.5% wider than the row on each side.
+  // Below lg the rows are full width, so that overhang is larger than the page gutter;
+  // clip (not hidden) stops it scrolling the page without making a scroll container.
   return (
-    <section id="home" ref={heroRef}>
+    <section id="home" ref={heroRef} className="overflow-x-clip">
       <Container className="grid grid-cols-1 gap-y-10 pt-10 pb-14 lg:grid-cols-12 lg:items-start lg:gap-x-8 lg:pt-20">
         <div className="relative flex min-w-0 flex-col gap-6.5 lg:col-span-7" data-scan-text="">
           <StatusPill>{site.availability}</StatusPill>
