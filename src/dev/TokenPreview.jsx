@@ -1,8 +1,16 @@
-import { useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore } from 'react';
+import { ArrowRight, Download, Mail } from 'lucide-react';
+import Button from '@/components/Button/Button.jsx';
+import Chip from '@/components/Chip/Chip.jsx';
+import Container from '@/components/Container/Container.jsx';
+import Kbd from '@/components/Kbd/Kbd.jsx';
+import SectionHeader from '@/components/SectionHeader/SectionHeader.jsx';
+import StatusPill from '@/components/StatusPill/StatusPill.jsx';
 import ThemeToggle from '@/components/ThemeToggle/ThemeToggle.jsx';
 import DetectionFrame from '@/components/DetectionFrame/DetectionFrame.jsx';
 import { site } from '@/data/site.js';
-import { featuredProjects } from '@/data/projects.js';
+import { featuredProjects, filters } from '@/data/projects.js';
+import { links } from '@/data/links.js';
 
 /*
  * Dev-only token preview. Opened with /?tokens when running `npm run dev`
@@ -53,6 +61,9 @@ const TEXT_SAMPLES = [
 
 const SPACE_TOKENS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `space-${n}`);
 const RADIUS_TOKENS = ['radius-sm', 'radius-md', 'radius-lg', 'radius-pill'];
+
+const BUTTON_VARIANTS = ['primary', 'secondary', 'outline', 'text'];
+const BUTTON_SIZES = ['md', 'sm'];
 
 const SAMPLE_SENTENCE = 'A vision model scanning the page and locking onto what matters.';
 
@@ -238,6 +249,112 @@ function DetectionFrameSamples() {
   );
 }
 
+function ButtonSamples() {
+  return (
+    <>
+      <h3 className="text-heading-3 text-text mt-10 mb-4">Button</h3>
+      <div className="grid gap-4 md:grid-cols-2">
+        {BUTTON_SIZES.map((size) => (
+          <Sample key={size} label={`size ${size} · all variants (text ignores size)`}>
+            <div className="flex flex-wrap items-center gap-3">
+              {BUTTON_VARIANTS.map((variant) => (
+                <Button key={variant} variant={variant} size={size}>
+                  {variant}
+                </Button>
+              ))}
+            </div>
+          </Sample>
+        ))}
+
+        <Sample label="icons · <a> links">
+          <div className="flex flex-wrap items-center gap-3">
+            <Button href="#components" iconRight={ArrowRight}>
+              iconRight
+            </Button>
+            <Button href={`mailto:${links.email}`} variant="secondary" iconLeft={Mail}>
+              iconLeft
+            </Button>
+            <Button href="#components" variant="text" iconRight={ArrowRight}>
+              text + icon
+            </Button>
+          </div>
+        </Sample>
+
+        <Sample label="external (new tab, sr-only note) · <button> no-op">
+          <div className="flex flex-wrap items-center gap-3">
+            <Button href={links.resume} variant="outline" size="sm" external iconLeft={Download}>
+              external sm
+            </Button>
+            <Button href={links.github} variant="secondary" external>
+              external md
+            </Button>
+            <Button onClick={() => {}} variant="secondary" size="sm">
+              button
+            </Button>
+          </div>
+        </Sample>
+      </div>
+    </>
+  );
+}
+
+function SmallComponentSamples() {
+  const [activeFilter, setActiveFilter] = useState(filters[0].id);
+
+  return (
+    <>
+      <h3 className="text-heading-3 text-text mt-10 mb-4">Small components</h3>
+      <div className="grid gap-4 md:grid-cols-2">
+        <Sample label="Kbd · default / accent">
+          <div className="text-text flex items-center gap-3">
+            <Kbd>Esc</Kbd>
+            <Kbd accent>⌘K</Kbd>
+          </div>
+        </Sample>
+
+        <Sample label="StatusPill · site.availability">
+          <StatusPill>{site.availability}</StatusPill>
+        </Sample>
+
+        <Sample label="Chip · click to select (aria-pressed)">
+          <div className="flex flex-wrap gap-2">
+            {filters.map((filter) => (
+              <Chip
+                key={filter.id}
+                pressed={activeFilter === filter.id}
+                onClick={() => setActiveFilter(filter.id)}
+              >
+                {filter.label}
+              </Chip>
+            ))}
+          </div>
+        </Sample>
+
+        <Sample label="Container · as section (dashed = content edge)">
+          <Container as="section" className="border-accent-border border border-dashed">
+            <p className="text-mono-s text-text-muted py-2">container-page</p>
+          </Container>
+        </Sample>
+      </div>
+
+      <div className="mt-4 grid gap-4">
+        <Sample label="SectionHeader · title only">
+          <SectionHeader id="preview-heading-plain" title="About" />
+        </Sample>
+        <Sample label="SectionHeader · with chips slot (wraps on narrow screens)">
+          <SectionHeader id="preview-heading-work" title="Selected work">
+            {filters.map((filter) => (
+              <Chip key={filter.id} pressed={filter.id === activeFilter}>
+                {filter.label}
+              </Chip>
+            ))}
+          </SectionHeader>
+        </Sample>
+      </div>
+    </>
+  );
+}
+
 function TokenPreview() {
   const theme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot);
 
@@ -278,6 +395,8 @@ function TokenPreview() {
       <Section title="Components">
         <div id="components">
           <DetectionFrameSamples />
+          <ButtonSamples />
+          <SmallComponentSamples />
         </div>
       </Section>
     </div>
