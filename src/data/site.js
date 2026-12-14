@@ -47,6 +47,13 @@ export const site = {
     { label: 'Core stack', value: 'Python · PyTorch · React' },
     { label: 'Based in', value: 'Patiala, India · IST' },
   ],
+  nav: {
+    homeLabel: 'Aryan Goyal — home',
+    searchLabel: 'Search',
+    searchShortcut: '⌘K',
+    searchAriaLabel: 'Open search',
+    resumeLabel: 'Résumé',
+  },
   photo: null,
   photoAlt: 'Aryan Goyal',
   contact: {

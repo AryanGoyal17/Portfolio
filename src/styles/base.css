@@ -69,6 +69,17 @@
   transition: none;
 }
 
+/*
+ * Navbar height: tokens.json gives 72px for desktop and notes 64px on mobile.
+ * Below lg the variable drops to 64px, so the navbar and the anchor
+ * scroll-margin above both follow it.
+ */
+@media (width < theme(--breakpoint-lg)) {
+  :root {
+    --nav-height: var(--space-8);
+  }
+}
+
 /* Page container: 1200px max (padding included), gutters 20 / 24 / 32px. */
 @utility container-page {
   max-width: var(--container-max);
