@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import Button from '@/components/Button/Button.jsx';
 import Container from '@/components/Container/Container.jsx';
 import DetectionFrame from '@/components/DetectionFrame/DetectionFrame.jsx';
@@ -5,7 +6,59 @@ import StatusPill from '@/components/StatusPill/StatusPill.jsx';
 import { links } from '@/data/links.js';
 import { site } from '@/data/site.js';
 import DetectionLog from '@/sections/hero/DetectionLog.jsx';
+import { useReducedMotion } from '@/hooks/useReducedMotion.js';
+import { gsap, useGSAP } from '@/lib/gsap.js';
+import { DUR, EASE } from '@/lib/motion.js';
 import ScanViewport from '@/sections/hero/ScanViewport.jsx';
+import { useHeroScan } from '@/sections/hero/useHeroScan.js';
+
+/** Start scale of the corner pulse replayed on an intro highlight on hover / keyboard focus. */
+const PULSE_SCALE = 1.08;
+
+/**
+ * One intro highlight: a locked DetectionFrame linking to its project card. On hover and
+ * keyboard focus the phrase turns accent-hover and its corners replay a short snap pulse
+ * (none under reduced motion). The native cursor is left as is.
+ */
+function Highlight({ part }) {
+  const linkRef = useRef(null);
+  const reducedMotion = useReducedMotion();
+  const { contextSafe } = useGSAP({ scope: linkRef });
+
+  const pulse = contextSafe(() => {
+    if (reducedMotion) return;
+    gsap.fromTo(
+      '.detect-frame__brackets',
+      { scale: PULSE_SCALE },
+      { scale: 1, duration: DUR.fast, ease: EASE.snap, clearProps: 'transform' },
+    );
+  });
+
+  // Keyboard focus only: a mouse click also focuses the link, right after the hover pulse.
+  function handleFocus(event) {
+    if (event.currentTarget.matches(':focus-visible')) pulse();
+  }
+
+  return (
+    <a
+      ref={linkRef}
+      href={`#project-${part.projectId}`}
+      onMouseEnter={pulse}
+      onFocus={handleFocus}
+      className="mx-0.5 font-semibold whitespace-nowrap text-text no-underline transition-colors duration-(--dur-fast) ease-(--ease-standard) hover:text-accent-hover focus-visible:text-accent-hover"
+    >
+      <DetectionFrame
+        variant="inline"
+        state="locked"
+        tag={part.label}
+        confidence={part.confidence}
+        data-highlight=""
+      >
+        {part.text}
+      </DetectionFrame>
+    </a>
+  );
+}
 
 /** Intro paragraph: plain text parts, and highlight parts as framed links to their project card. */
 function Intro({ parts }) {
@@ -13,20 +66,7 @@ function Intro({ parts }) {
     <p className="text-body-l leading-[2.5] text-text-secondary">
       {parts.map((part, index) =>
         part.type === 'highlight' ? (
-          <a
-            key={index}
-            href={`#project-${part.projectId}`}
-            className="mx-0.5 font-semibold whitespace-nowrap text-text no-underline"
-          >
-            <DetectionFrame
-              variant="inline"
-              state="locked"
-              tag={part.label}
-              confidence={part.confidence}
-            >
-              {part.text}
-            </DetectionFrame>
-          </a>
+          <Highlight key={index} part={part} />
         ) : (
           <span key={index}>{part.text}</span>
         ),
@@ -36,10 +76,13 @@ function Intro({ parts }) {
 }
 
 function Hero() {
+  const heroRef = useRef(null);
+  useHeroScan(heroRef);
+
   return (
-    <section id="home">
+    <section id="home" ref={heroRef}>
       <Container className="grid grid-cols-1 gap-y-10 pt-10 pb-14 lg:grid-cols-12 lg:items-start lg:gap-x-8 lg:pt-20">
-        <div className="flex min-w-0 flex-col gap-6.5 lg:col-span-7">
+        <div className="relative flex min-w-0 flex-col gap-6.5 lg:col-span-7" data-scan-text="">
           <StatusPill>{site.availability}</StatusPill>
           <h1 className="text-display-xl text-text">{site.headline}</h1>
           <Intro parts={site.intro} />
@@ -50,7 +93,9 @@ function Hero() {
             <Button variant="secondary" href={links.resume} external>
               {site.hero.resumeCta}
             </Button>
-            <span className="text-mono-label text-text-muted">{site.hero.searchHint}</span>
+            <span className="hidden text-mono-label text-text-muted sm:inline">
+              {site.hero.searchHint}
+            </span>
           </div>
         </div>
 

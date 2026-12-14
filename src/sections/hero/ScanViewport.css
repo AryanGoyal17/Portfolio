@@ -4,6 +4,9 @@
  * Position (absolute) comes from Tailwind utilities; these rules only set placement.
  */
 
+/* Theme access (breakpoints) without emitting any CSS from the main stylesheet. */
+@reference '../../styles/index.css';
+
 @layer components {
   .scan-viewport {
     background-color: var(--surface-sunken);
@@ -11,10 +14,16 @@
     background-size: 18px 18px;
   }
 
+  /*
+   * Mobile first: below lg the panel is 220px tall, so the first candidate and the target
+   * sit lower (target per docs/design/reference/mobile-first-screen.html) to keep their
+   * tags clear of the corner readouts. From lg (320px panel) the desktop geometry applies.
+   */
+
   /* Candidate boxes, in the order of site.scan.candidates. */
   .scan-viewport__candidate--0 {
     left: 8%;
-    top: 20%;
+    top: 34%;
     width: 22%;
     height: 26%;
   }
@@ -28,9 +37,20 @@
 
   .scan-viewport__target {
     left: 34%;
-    top: 18%;
+    top: 30%;
     width: 33%;
-    height: 64%;
+    height: 48%;
+  }
+
+  @media (width >= theme(--breakpoint-lg)) {
+    .scan-viewport__candidate--0 {
+      top: 20%;
+    }
+
+    .scan-viewport__target {
+      top: 18%;
+      height: 64%;
+    }
   }
 
   /* Resting position of the scan line. */
