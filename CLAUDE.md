@@ -65,7 +65,7 @@ docs/            design system, spec, mockups (read-only reference)
 ## Progress
 
 Current part: **Part 1 — foundation and first screen**.
-Completed substeps: substeps till 6.6 have been completed.
+Completed substeps: substeps till 8.4 have been completed.
 
 ## Visual checks
 - If a dev server is already running at http://localhost:5173, verify each substep's Check items in a new Chrome tab with Claude in Chrome. Do not start another dev server.
