@@ -25,3 +25,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Ignoring claude permissions json file
+.claude/settings.local.json
