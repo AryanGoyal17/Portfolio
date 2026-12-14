@@ -65,12 +65,14 @@ docs/            design system, spec, mockups (read-only reference)
 ## Progress
 
 Current part: **Part 1 — foundation and first screen**.
-Completed substeps: substeps till 2.4 have been completed
+Completed substeps: substeps till 2.4 have been completed, through 5.1
 
 ## Visual checks
 - If a dev server is already running at http://localhost:5173, verify each substep's Check items in a new Chrome tab with Claude in Chrome. Do not start another dev server.
 - Only open localhost. Report what you saw and anything that looks wrong. Do not change code during a visual check unless asked.
 - If no dev server is running, skip the visual check and say so.
+- javascript_tool is allowed only on the http://localhost:5173 tab opened for the visual check. Use it only to read layout and style facts (for example getComputedStyle, element sizes, scroll position, document.documentElement.dataset.theme), to toggle the theme, scroll, or emulate a viewport for checks, and to read console state.
+- Never use javascript_tool on any other site or tab. Never read or write cookies, localStorage keys unrelated to the theme, or tokens. Never submit forms or make network requests with it, and don't change page code with it. Fix problems in the source files, not in the browser.
 
 ## Progress tracking
 - At the end of every substep, after lint and build pass, update the "Completed substeps" line in this file to include the substep you just finished (for example "through 4.1"). Change nothing else in this file.
