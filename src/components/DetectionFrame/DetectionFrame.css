@@ -134,14 +134,16 @@
     transform: scale(1.15);
   }
 
+  /* Keyboard focus only (on the frame or inside it): a mouse click must not leave a frame
+     locked while another one is hovered. */
   .detect-frame--interactive:hover .detect-frame__brackets,
-  .detect-frame--interactive:focus-within .detect-frame__brackets {
+  .detect-frame--interactive:is(:focus-visible, :has(:focus-visible)) .detect-frame__brackets {
     opacity: 1;
     transform: scale(1);
   }
 
   .detect-frame--interactive:hover .detect-frame__tag,
-  .detect-frame--interactive:focus-within .detect-frame__tag {
+  .detect-frame--interactive:is(:focus-visible, :has(:focus-visible)) .detect-frame__tag {
     opacity: 1;
   }
 
@@ -149,7 +151,7 @@
   @media (prefers-reduced-motion: reduce) {
     .detect-frame--interactive .detect-frame__brackets,
     .detect-frame--interactive:hover .detect-frame__brackets,
-    .detect-frame--interactive:focus-within .detect-frame__brackets {
+    .detect-frame--interactive:is(:focus-visible, :has(:focus-visible)) .detect-frame__brackets {
       transform: none;
     }
   }

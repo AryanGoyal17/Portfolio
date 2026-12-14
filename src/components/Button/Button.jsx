@@ -17,6 +17,8 @@ const VARIANTS = {
   secondary: 'bg-surface text-text border border-border-strong hover:border-accent-border',
   outline: 'bg-transparent text-accent border border-accent hover:bg-accent-subtle',
   text: 'text-accent hover:text-accent-hover',
+  // Quieter text link, e.g. the secondary link (Paper / Code / Live) on a project card.
+  'text-muted': 'text-text-secondary hover:text-text',
 };
 
 const SIZES = {
@@ -29,8 +31,8 @@ const SIZES = {
  * <button type="button">. See docs/design-system/components/Button.md.
  *
  * @param {object} props
- * @param {'primary'|'secondary'|'outline'|'text'} [props.variant='primary']
- * @param {'md'|'sm'} [props.size='md']        md = 48px, sm = 40px (hit area 44px). Ignored by "text".
+ * @param {'primary'|'secondary'|'outline'|'text'|'text-muted'} [props.variant='primary']
+ * @param {'md'|'sm'} [props.size='md']        md = 48px, sm = 40px (hit area 44px). Ignored by text variants.
  * @param {string} [props.href]                Renders a link.
  * @param {Function} [props.onClick]
  * @param {boolean} [props.external=false]     New tab, rel="noopener noreferrer", screen-reader note.
@@ -49,7 +51,7 @@ function Button({
   children,
   ...rest
 }) {
-  const isText = variant === 'text';
+  const isText = variant === 'text' || variant === 'text-muted';
   const classes = [
     BASE,
     VARIANTS[variant] ?? VARIANTS.primary,

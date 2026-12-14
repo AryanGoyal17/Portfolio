@@ -76,6 +76,20 @@ export const site = {
   },
   photo: null,
   photoAlt: 'Aryan Goyal',
+  work: {
+    title: 'Selected work',
+    // Link under the grid; the component appends " ({total projects}) →".
+    allProjectsLabel: 'All projects',
+    // Accessible name of the filter chip group.
+    filterGroupLabel: 'Filter projects',
+    // Screen-reader announcement after a filter is chosen.
+    filterStatus: (count) => `Showing ${count} ${count === 1 ? 'project' : 'projects'}`,
+    // Detection tag shown above a project card on hover / keyboard focus ("project 0.98").
+    cardTag: 'project',
+    cardConfidence: 0.98,
+    // Label before each project card's result line.
+    resultLabel: 'Result:',
+  },
   contact: {
     heading: 'Hiring for an ML internship?',
     line: 'I reply within a day. [email]',

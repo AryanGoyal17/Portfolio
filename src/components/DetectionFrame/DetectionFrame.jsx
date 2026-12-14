@@ -17,7 +17,7 @@ function toCssLength(value) {
  * @param {'locked'|'candidate'} [props.state='locked']
  * @param {string} [props.tag]                        Class label, e.g. "research".
  * @param {number} [props.confidence]                 0–1; shown with two decimals after the tag.
- * @param {boolean} [props.interactive=false]         Brackets snap in on hover / focus-within.
+ * @param {boolean} [props.interactive=false]         Brackets snap in on hover / keyboard focus.
  * @param {'none'|'lg'} [props.radius='none']         "lg" follows a 12px card radius, 2px outside.
  * @param {number} [props.tagInset=0]                 Tag offset from the left, in px.
  * @param {number|string} [props.bracketSize]         Arm length; defaults to var(--bracket-size).

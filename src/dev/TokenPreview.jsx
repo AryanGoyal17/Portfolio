@@ -4,6 +4,7 @@ import Button from '@/components/Button/Button.jsx';
 import Chip from '@/components/Chip/Chip.jsx';
 import Container from '@/components/Container/Container.jsx';
 import Kbd from '@/components/Kbd/Kbd.jsx';
+import ProjectCard from '@/components/ProjectCard/ProjectCard.jsx';
 import SectionHeader from '@/components/SectionHeader/SectionHeader.jsx';
 import StatusPill from '@/components/StatusPill/StatusPill.jsx';
 import ThemeToggle from '@/components/ThemeToggle/ThemeToggle.jsx';
@@ -355,6 +356,19 @@ function SmallComponentSamples() {
   );
 }
 
+function ProjectCardSamples() {
+  return (
+    <>
+      <h3 className="text-heading-3 text-text mt-10 mb-4">ProjectCard</h3>
+      <Sample label="featuredProjects[0] · one grid column wide">
+        <div className="max-w-sm">
+          <ProjectCard project={featuredProjects[0]} />
+        </div>
+      </Sample>
+    </>
+  );
+}
+
 function TokenPreview() {
   const theme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot);
 
@@ -397,6 +411,7 @@ function TokenPreview() {
           <DetectionFrameSamples />
           <ButtonSamples />
           <SmallComponentSamples />
+          <ProjectCardSamples />
         </div>
       </Section>
     </div>
