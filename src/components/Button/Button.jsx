@@ -24,6 +24,7 @@ const VARIANTS = {
 const SIZES = {
   md: 'h-12 px-5.5', // 48px, padding 0 22px
   sm: `h-10 px-3.5 ${HIT_AREA}`, // 40px visual, 44px hit area, padding 0 14px
+  tap: 'h-(--tap-min) px-4', // 44px (tap-min), padding 0 16px, e.g. the contact strip
 };
 
 /**
@@ -32,7 +33,7 @@ const SIZES = {
  *
  * @param {object} props
  * @param {'primary'|'secondary'|'outline'|'text'|'text-muted'} [props.variant='primary']
- * @param {'md'|'sm'} [props.size='md']        md = 48px, sm = 40px (hit area 44px). Ignored by text variants.
+ * @param {'md'|'sm'|'tap'} [props.size='md'] md = 48px, sm = 40px (hit area 44px), tap = 44px. Ignored by text variants.
  * @param {string} [props.href]                Renders a link.
  * @param {Function} [props.onClick]
  * @param {boolean} [props.external=false]     New tab, rel="noopener noreferrer", screen-reader note.

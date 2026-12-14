@@ -93,8 +93,17 @@ export const site = {
   contact: {
     heading: 'Hiring for an ML internship?',
     line: 'I reply within a day. [email]',
+    // Button labels; the links come from links.js (email, resume, github, linkedin).
+    emailCta: 'Email me',
+    resumeCta: 'Résumé',
+    githubCta: 'GitHub',
+    linkedinCta: 'LinkedIn',
   },
   footer: {
+    // The component passes the current year.
+    copyright: (year) => `© ${year} Aryan Goyal`,
     builtWith: 'Built with React, Vite and GSAP',
+    // Link to the top of the page; the component appends " ↑".
+    backToTop: 'Back to top',
   },
 };
