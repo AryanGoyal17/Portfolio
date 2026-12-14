@@ -40,6 +40,23 @@ export const site = {
     },
     { type: 'text', text: '.' },
   ],
+  hero: {
+    primaryCta: 'View work',
+    resumeCta: 'Résumé (PDF)',
+    searchHint: 'or press ⌘K to ask',
+  },
+  // Hero scan viewport (decorative "detection" panel next to the intro).
+  scan: {
+    ariaLabel: 'Detection view: a model has locked onto Aryan',
+    readoutLeft: 'scan 03/03 · 60 fps',
+    readoutRight: 'objects: 1',
+    candidates: [0.31, 0.44],
+    targetTag: 'person · aryan',
+    targetConfidence: 0.99,
+    photoPlaceholder: 'Your photo',
+    // Accessible name of the detection log under the viewport (one row per intro highlight).
+    logLabel: 'Highlights found',
+  },
   facts: [
     { label: 'Degree', value: 'B.E. AI & Data Science' },
     { label: 'School', value: "TIET Patiala · '29" },

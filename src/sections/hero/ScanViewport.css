@@ -1,0 +1,48 @@
+/*
+ * Hero scan viewport: dotted "camera" panel with candidate boxes, the locked target and
+ * the scan line. Geometry follows docs/design/reference/hero-and-work-desktop.html.
+ * Position (absolute) comes from Tailwind utilities; these rules only set placement.
+ */
+
+@layer components {
+  .scan-viewport {
+    background-color: var(--surface-sunken);
+    background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  /* Candidate boxes, in the order of site.scan.candidates. */
+  .scan-viewport__candidate--0 {
+    left: 8%;
+    top: 20%;
+    width: 22%;
+    height: 26%;
+  }
+
+  .scan-viewport__candidate--1 {
+    right: 7%;
+    top: 52%;
+    width: 20%;
+    height: 22%;
+  }
+
+  .scan-viewport__target {
+    left: 34%;
+    top: 18%;
+    width: 33%;
+    height: 64%;
+  }
+
+  /* Resting position of the scan line. */
+  .scan-viewport__line {
+    top: 74%;
+  }
+}
+
+/*
+ * Corner readouts and the photo label: text-mono-s at the mockup's 11px. Unlayered on
+ * purpose, so it beats the 12px size from the text-mono-s utility.
+ */
+.scan-viewport .scan-viewport__readout {
+  font-size: 11px;
+}
