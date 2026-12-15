@@ -18,8 +18,7 @@ export const links = {
 
 export const navLinks = [
   { label: 'Work', href: '#work' },
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Experience', href: '#experience' },
+  // TODO (Part 2): add About (#about), Skills (#skills) and Experience (#experience) back here,
+  // between Work and Contact, once those sections are built.
   { label: 'Contact', href: '#contact' },
 ];

@@ -43,6 +43,7 @@ function Highlight({ part }) {
     <a
       ref={linkRef}
       href={`#project-${part.projectId}`}
+      data-reveal-project={part.projectId}
       onMouseEnter={pulse}
       onFocus={handleFocus}
       // The ::before strip stretches the hit area to var(--tap-min) (44px) tall; the intro's

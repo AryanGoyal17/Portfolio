@@ -29,6 +29,8 @@ function DetectionLog() {
               variant="block"
               interactive
               href={`#project-${part.projectId}`}
+              // Work resets its filter to All first if this card is filtered out.
+              data-reveal-project={part.projectId}
               className="group flex min-h-11 items-center justify-between gap-3 px-4 py-2.5 no-underline transition-colors duration-(--dur-fast) ease-(--ease-standard) hover:bg-surface-raised focus-visible:bg-surface-raised"
             >
               <span className="whitespace-pre-wrap">

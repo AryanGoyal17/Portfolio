@@ -56,6 +56,7 @@ function Work() {
   const gridRef = useRef(null);
   const flipState = useRef(null);
   const flipTimeline = useRef(null);
+  const pendingReveal = useRef(null);
 
   // A shared "#work?filter=…" link has no element with that id, so the browser does not
   // scroll to the section by itself. Jump instantly like a normal anchor on page load, once
@@ -104,6 +105,35 @@ function Work() {
     setStatus(site.work.filterStatus(countVisible(filterId)));
     writeFilterToHash(filterId);
   }
+
+  // Links marked data-reveal-project (the hero intro highlights and detection-log rows) point
+  // at a card. If the current filter hides that card, the jump is cancelled and the filter
+  // goes back to All; the effect below then follows the link once the card is rendered.
+  // Re-registered every render so it always sees the current filter.
+  useEffect(() => {
+    function handleClick(event) {
+      const link = event.target.closest?.('a[data-reveal-project]');
+      if (!link) return;
+      const project = ORDERED_PROJECTS.find((item) => item.id === link.dataset.revealProject);
+      if (!project || isVisible(project, filter) || !isVisible(project, DEFAULT_FILTER)) return;
+      event.preventDefault();
+      pendingReveal.current = project.id;
+      selectFilter(DEFAULT_FILTER);
+    }
+    document.addEventListener('click', handleClick);
+    return () => document.removeEventListener('click', handleClick);
+  });
+
+  // Setting the hash (rather than scrollIntoView) keeps native anchor behaviour: CSS smooth
+  // scroll or instant under reduced motion, scroll-margin, a history entry, and the next Tab
+  // starting from the card. selectFilter has just replaced the hash with #work, so this
+  // always counts as a change.
+  useEffect(() => {
+    const id = pendingReveal.current;
+    if (!id) return;
+    pendingReveal.current = null;
+    window.location.hash = `project-${id}`;
+  }, [filter]);
 
   // overflow-x-clip: the cards' hidden detection brackets rest at scale(1.15) (spec section 4),
   // wider than the page gutter on full-width mobile cards. clip (not hidden) only cuts the sides

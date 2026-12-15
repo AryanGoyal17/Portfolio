@@ -33,9 +33,13 @@
 
   /* Anchor targets stop below the sticky navbar. */
   section[id],
-  main[id],
-  article[id] {
+  main[id] {
     scroll-margin-top: calc(var(--nav-height) + 16px);
+  }
+
+  /* Project cards stop lower, so the detection tag above the card clears the navbar. */
+  article[id] {
+    scroll-margin-top: calc(var(--nav-height) + var(--space-5));
   }
 
   /* Reduced motion: no smooth scroll, and animations/transitions effectively instant. */
