@@ -1,0 +1,57 @@
+/*
+ * Metric-matched fallback faces, to stop layout shift when the web fonts swap in
+ * (font-display: swap). Each one is a local system font scaled with size-adjust, and its
+ * ascent/descent overridden, so text takes the same room as the web font before it loads.
+ * The token generator places "<Family> Fallback" right after each family in the font stacks.
+ *
+ * Values were measured in Chrome against the self-hosted Fontsource files (canvas
+ * measureText on the site's own copy at 100px): size-adjust = web width / local width,
+ * overrides = web ascent / descent divided by size-adjust. The ratio varies a little per
+ * string, so size-adjust is tuned on the texts long enough to wrap (paragraphs, headline,
+ * card titles) and leans narrow, since a fallback that is too wide adds a line.
+ * Re-measure if a font changes.
+ * Line heights are always set explicitly, so line-gap is zeroed.
+ */
+
+/* Space Grotesk is only used at 700 (display and headings). */
+@font-face {
+  font-family: 'Space Grotesk Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 700;
+  size-adjust: 99.5%;
+  ascent-override: 98.49%;
+  descent-override: 29.15%;
+  line-gap-override: 0%;
+}
+
+/* Inter 400–500: body text. */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 100 500;
+  size-adjust: 105.9%;
+  ascent-override: 91.6%;
+  descent-override: 22.66%;
+  line-gap-override: 0%;
+}
+
+/* Inter 600+: labels, buttons, intro highlights (matched at 600 against Arial Bold). */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 600 900;
+  size-adjust: 100.9%;
+  ascent-override: 96.13%;
+  descent-override: 23.79%;
+  line-gap-override: 0%;
+}
+
+/* JetBrains Mono and Courier New share a 0.6em advance, so only the vertical metrics move. */
+@font-face {
+  font-family: 'JetBrains Mono Fallback';
+  src: local('Courier New'), local('CourierNewPSMT');
+  size-adjust: 100%;
+  ascent-override: 102.02%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}

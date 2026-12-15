@@ -1,5 +1,6 @@
 import Button from '@/components/Button/Button.jsx';
 import DetectionFrame from '@/components/DetectionFrame/DetectionFrame.jsx';
+import VisuallyHidden from '@/components/VisuallyHidden/VisuallyHidden.jsx';
 import { site } from '@/data/site.js';
 
 // primary = accent "Case study →"; secondary = quieter Paper / Code / Live link.
@@ -88,6 +89,9 @@ function ProjectCard({ project, className = '', ...rest }) {
             href={link.href}
           >
             {link.label}
+            {/* Labels repeat across cards ("Case study" ×3), so screen readers also get the
+                project title: "Case study, EEG decoding of …". */}
+            <VisuallyHidden>, {title}</VisuallyHidden>
             {link.kind === 'primary' && <span aria-hidden="true">→</span>}
           </Button>
         ))}

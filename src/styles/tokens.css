@@ -81,10 +81,10 @@
   --bracket-size: 10px;
   --bracket-weight: 2px;
 
-  /* Font families (Fontsource name first, then the stack from tokens.json) */
-  --font-display: "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif;
-  --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  /* Font families (Fontsource name, then the tokens.json stack with a metric-matched fallback) */
+  --font-display: "Space Grotesk Variable", "Space Grotesk", "Space Grotesk Fallback", system-ui, sans-serif;
+  --font-sans: "Inter Variable", Inter, "Inter Fallback", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, monospace;
 
   /* Motion: not in tokens.json. See the Motion table in docs/design-system/README.md. */
   --dur-fast: 150ms;

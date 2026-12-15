@@ -109,6 +109,10 @@ function ScrollProgress() {
  * order and the accessibility tree. Opens/closes with a fade + 8px slide (instant under
  * reduced motion). Rendered outside <header>: the header's backdrop-filter would otherwise
  * become the containing block for position: fixed.
+ *
+ * Disclosure pattern, not role="dialog" + aria-modal: the button that closes the sheet lives
+ * in the header, outside it, and aria-modal would hide that button from screen readers. The
+ * page behind is made inert instead (see useMobileMenu).
  */
 function MobileMenu({ id, open, activeId, onLinkClick, sheetRef }) {
   const { nav } = site;
@@ -157,9 +161,6 @@ function MobileMenu({ id, open, activeId, onLinkClick, sheetRef }) {
     <div
       ref={sheetRef}
       id={id}
-      role="dialog"
-      aria-modal="true"
-      aria-label={nav.menuLabel}
       className="bg-bg invisible fixed inset-x-0 top-(--nav-height) bottom-0 z-30 overflow-y-auto overscroll-contain lg:hidden"
     >
       <Container className="pt-4 pb-8">
@@ -222,6 +223,25 @@ function useMobileMenu({ buttonRef, sheetRef }) {
       body.style.paddingRight = previous.paddingRight;
     };
   }, [open]);
+
+  // While open, everything beside the sheet except the header (which holds the menu button)
+  // is inert: out of the tab order and hidden from screen readers, as aria-modal would do.
+  useEffect(() => {
+    const sheet = sheetRef.current;
+    const button = buttonRef.current;
+    if (!open || !sheet?.parentElement) return undefined;
+    const background = [...sheet.parentElement.children].filter(
+      (element) => element !== sheet && !element.contains(button) && !element.inert,
+    );
+    background.forEach((element) => {
+      element.inert = true;
+    });
+    return () => {
+      background.forEach((element) => {
+        element.inert = false;
+      });
+    };
+  }, [open, sheetRef, buttonRef]);
 
   // After a link closes the menu: scroll to its section once the lock is released. This
   // effect runs after the lock's cleanup and after focus has gone back to the menu button.

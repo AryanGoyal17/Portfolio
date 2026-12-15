@@ -1,7 +1,7 @@
 // Motion constants for GSAP, matching the CSS variables in tokens.css and the Motion table
 // in docs/design-system/README.md. Keep both in sync by hand.
-import '@/lib/gsap.js'; // registers CustomEase before the eases below are created
-import { CustomEase } from 'gsap/CustomEase';
+// From the single registration point, so CustomEase is registered before the eases below.
+import { CustomEase } from '@/lib/gsap.js';
 
 CustomEase.create('standard', '0.2, 0, 0, 1'); // --ease-standard
 CustomEase.create('snap', '0.34, 1.4, 0.64, 1'); // --ease-snap (slight overshoot)

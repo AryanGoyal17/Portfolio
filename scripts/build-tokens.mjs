@@ -81,7 +81,9 @@ function declarations(list, themeId) {
 }
 
 // ---------------------------------------------------------------------------
-// Font families: the Fontsource name from CLAUDE.md first, then the stack from tokens.json.
+// Font families: the Fontsource name from CLAUDE.md first, then the stack from tokens.json,
+// with "<first family> Fallback" (a metric-matched local face, src/styles/fonts.css) inserted
+// after that stack's first family.
 // ---------------------------------------------------------------------------
 const fontsLine = readText(claudePath)
   .split(/\r?\n/)
@@ -101,7 +103,9 @@ const fontLines = ['display', 'sans', 'mono'].map((role) => {
   if (typeof families[role] !== 'string') {
     return fail(`tokens.json has no type.families.${role}`);
   }
-  return `  --font-${role}: "${fontNames[role]}", ${families[role]};`;
+  const [first, ...rest] = families[role].split(',').map((family) => family.trim());
+  const fallback = `"${first.replace(/^"|"$/g, '')} Fallback"`;
+  return `  --font-${role}: "${fontNames[role]}", ${[first, fallback, ...rest].join(', ')};`;
 });
 
 // ---------------------------------------------------------------------------
@@ -131,7 +135,7 @@ const rootBlock = [
   '  /* Sizes */',
   ...declarations(sizeTokens, darkTheme.id),
   '',
-  '  /* Font families (Fontsource name first, then the stack from tokens.json) */',
+  '  /* Font families (Fontsource name, then the tokens.json stack with a metric-matched fallback) */',
   ...fontLines,
   '',
   '  /* Motion: not in tokens.json. See the Motion table in docs/design-system/README.md. */',

@@ -8,4 +8,4 @@ import { useGSAP } from '@gsap/react';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, Flip, CustomEase);
 
-export { gsap, ScrollTrigger, Flip, useGSAP };
+export { gsap, ScrollTrigger, Flip, CustomEase, useGSAP };

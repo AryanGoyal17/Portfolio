@@ -26,6 +26,25 @@
       })();
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Font preloads. The page is rendered by JS, so without these the browser only finds
+         the fonts after the bundle has run. Variable files: one file covers every weight.
+         Latin subset only (the only one the page uses). Display = headline; sans = most text
+         above the fold. Mono is left to load normally: small metadata, and its fallback
+         (src/styles/fonts.css) already has identical widths. -->
+    <link
+      rel="preload"
+      href="/node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
   </head>
   <body>
     <div id="root"></div>

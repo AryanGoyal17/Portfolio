@@ -45,7 +45,9 @@ function Highlight({ part }) {
       href={`#project-${part.projectId}`}
       onMouseEnter={pulse}
       onFocus={handleFocus}
-      className="mx-0.5 font-semibold whitespace-nowrap text-text no-underline transition-colors duration-(--dur-fast) ease-(--ease-standard) hover:text-accent-hover focus-visible:text-accent-hover"
+      // The ::before strip stretches the hit area to var(--tap-min) (44px) tall; the intro's
+      // 45px line height (leading 2.5) keeps strips on neighbouring lines from overlapping.
+      className="relative mx-0.5 font-semibold whitespace-nowrap text-text no-underline transition-colors duration-(--dur-fast) ease-(--ease-standard) before:absolute before:inset-x-0 before:top-1/2 before:h-(--tap-min) before:-translate-y-1/2 before:content-[''] hover:text-accent-hover focus-visible:text-accent-hover"
     >
       <DetectionFrame
         variant="inline"
