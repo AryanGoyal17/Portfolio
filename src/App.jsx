@@ -5,6 +5,7 @@ import Hero from '@/sections/Hero.jsx';
 import QuickFacts from '@/sections/QuickFacts.jsx';
 import Work from '@/sections/Work.jsx';
 import About from '@/sections/About.jsx';
+import Skills from '@/sections/Skills.jsx';
 import Experience from '@/sections/Experience.jsx';
 import Contact from '@/sections/Contact.jsx';
 import Footer from '@/sections/Footer.jsx';
@@ -20,7 +21,7 @@ function App() {
         <QuickFacts />
         <Work />
         <About />
-        {/* TODO (Part 2): Skills goes here (id skills). */}
+        <Skills />
         <Experience />
         <Contact />
       </main>

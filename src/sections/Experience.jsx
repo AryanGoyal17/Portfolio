@@ -1,8 +1,10 @@
+import { useRef } from 'react';
 import Button from '@/components/Button/Button.jsx';
 import Container from '@/components/Container/Container.jsx';
 import SectionHeader from '@/components/SectionHeader/SectionHeader.jsx';
 import { site } from '@/data/site.js';
 import { links } from '@/data/links.js';
+import { useTimelineScan } from '@/sections/experience/useTimelineScan.js';
 
 const TITLE_ID = 'experience-title';
 
@@ -75,11 +77,13 @@ function EducationPanel({ education, awards, resumeCta }) {
 
 /**
  * Experience: timeline on the left, education and awards panel (340px) on the right. One column
- * below lg.
+ * below lg. The first time the timeline comes into view, one scan line passes down it.
  * Spec: docs/design-spec-part-2.md section 3.
  */
 function Experience() {
   const { experience } = site;
+  const timelineRef = useRef(null);
+  useTimelineScan(timelineRef);
 
   return (
     <Container
@@ -91,15 +95,18 @@ function Experience() {
       <SectionHeader id={TITLE_ID} title={experience.title} />
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_--spacing(85)] lg:items-start lg:gap-16">
-        <ol data-timeline>
-          {experience.items.map((item, index) => (
-            <TimelineItem
-              key={`${item.role} ${item.org}`}
-              item={item}
-              last={index === experience.items.length - 1}
-            />
-          ))}
-        </ol>
+        {/* relative: the scan line is placed against this box while it passes. */}
+        <div ref={timelineRef} className="relative">
+          <ol data-timeline>
+            {experience.items.map((item, index) => (
+              <TimelineItem
+                key={`${item.role} ${item.org}`}
+                item={item}
+                last={index === experience.items.length - 1}
+              />
+            ))}
+          </ol>
+        </div>
 
         <EducationPanel
           education={experience.education}

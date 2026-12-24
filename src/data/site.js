@@ -109,6 +109,14 @@ export const site = {
       ],
     },
   },
+  // The skill groups themselves are in skills.js.
+  skills: {
+    title: 'Skills',
+    // Label before the project names on each card.
+    usedInLabel: 'used in',
+    // Shown after the group name in the skill space's detection tag ("vision and signals 0.97").
+    confidence: 0.97,
+  },
   experience: {
     title: 'Experience',
     items: [
