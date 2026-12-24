@@ -1,0 +1,134 @@
+import { useEffect, useRef, useState } from 'react';
+import Dialog from '@/components/Dialog/Dialog.jsx';
+import VisuallyHidden from '@/components/VisuallyHidden/VisuallyHidden.jsx';
+import AskView from '@/components/CommandPalette/AskView.jsx';
+import SearchView from '@/components/CommandPalette/SearchView.jsx';
+import { site } from '@/data/site.js';
+import { replaceHash } from '@/hooks/useHash.js';
+import { getFollowUps } from '@/lib/ask/followUps.js';
+import { findPreparedAnswer } from '@/lib/ask/prepared.js';
+import { getCaseStudyByHash } from '@/sections/work/caseStudies.js';
+import './CommandPalette.css';
+
+/**
+ * Follows a link on this page, once the palette is closed. The address is what opens and closes
+ * a case study, so one that is open under the palette needs extra care.
+ *
+ * @param {string} href With its "#".
+ */
+function follow(href) {
+  const openCaseStudy = document.querySelector('dialog[open]');
+
+  // From one case study to another, like "Next project": no history entry, so that closing
+  // does not go back to the first one.
+  if (openCaseStudy && getCaseStudyByHash(href)) {
+    replaceHash(href);
+    return;
+  }
+
+  // Leaving a case study closes it, and the browser then gives focus back to the link that
+  // opened it. Following the link a second time moves focus on to its target.
+  openCaseStudy?.addEventListener('close', () => window.location.assign(href), { once: true });
+  window.location.assign(href);
+}
+
+/** @returns {import('@/components/CommandPalette/AskView.jsx').Asked} */
+function answerQuestion(question) {
+  const prepared = findPreparedAnswer(question);
+  if (!prepared) {
+    const { fallback } = site.palette.ask;
+    return { question, answer: fallback, sources: [], followUps: [], kind: 'none' };
+  }
+  const { answer, sources } = prepared;
+  return { question, answer, sources, followUps: getFollowUps(prepared), kind: 'prepared' };
+}
+
+/**
+ * The list, or the answer to a question. Only on the page while the palette is open, so every
+ * opening starts with the list and an empty field.
+ *
+ * @param {object} props
+ * @param {() => void} props.onClose
+ * @param {(action: () => void) => void} props.closeThen Closes, then runs the action.
+ */
+function PaletteContent({ onClose, closeThen }) {
+  const [asked, setAsked] = useState(null); // null: the list
+  const [announcement, setAnnouncement] = useState('');
+
+  function goTo(href) {
+    closeThen(() => follow(href));
+  }
+
+  function ask(question) {
+    const next = answerQuestion(question);
+    setAsked(next);
+    // With the question, so that a second question with the same answer is announced too.
+    setAnnouncement(`${next.question} ${next.answer}`);
+  }
+
+  function goBack() {
+    setAsked(null);
+    setAnnouncement('');
+  }
+
+  return (
+    // Max height: 120px above and 24px below stay free, the view scrolls.
+    <div className="bg-surface border-border-strong flex h-dvh flex-col overflow-hidden sm:h-auto sm:max-h-[calc(100dvh-(--spacing(36)))] sm:rounded-lg sm:border">
+      {asked ? (
+        <AskView asked={asked} onAsk={ask} onBack={goBack} onGo={goTo} onClose={onClose} />
+      ) : (
+        <SearchView
+          onAsk={ask}
+          onGo={goTo}
+          closeThen={closeThen}
+          onAnnounce={setAnnouncement}
+          onClose={onClose}
+        />
+      )}
+      {/* Outside the views: a live region only announces changes to content it already has. */}
+      <VisuallyHidden as="p" aria-live="polite">
+        {announcement}
+      </VisuallyHidden>
+    </div>
+  );
+}
+
+/**
+ * Command palette: search, actions and questions in a dialog, 120px from the top; full screen
+ * below sm. Downloaded on first open, see PaletteContext.
+ * Spec: docs/design-spec-part-2.md sections 6 and 7.
+ *
+ * @param {object} props
+ * @param {boolean} props.open
+ * @param {() => void} props.onClose
+ */
+function CommandPalette({ open, onClose }) {
+  const afterClose = useRef(null);
+
+  // Runs after Dialog's own effect, so the dialog is closed by now: the page can scroll again,
+  // and focus is back on it and may move on to where a link leads.
+  useEffect(() => {
+    if (open || !afterClose.current) return;
+    const action = afterClose.current;
+    afterClose.current = null;
+    action();
+  }, [open]);
+
+  function closeThen(action) {
+    afterClose.current = action;
+    onClose();
+  }
+
+  return (
+    <Dialog
+      open={open}
+      onClose={onClose}
+      label={site.palette.label}
+      className="shadow-overlay w-full max-w-160 sm:top-30 sm:w-[calc(100%-2*var(--space-4))] sm:rounded-lg"
+    >
+      <PaletteContent onClose={onClose} closeThen={closeThen} />
+    </Dialog>
+  );
+}
+
+export default CommandPalette;

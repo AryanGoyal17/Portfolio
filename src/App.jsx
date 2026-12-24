@@ -1,4 +1,5 @@
 import SkipLink from '@/components/SkipLink/SkipLink.jsx';
+import { PaletteProvider } from '@/context/PaletteContext.jsx';
 import { site } from '@/data/site.js';
 import Navbar from '@/sections/Navbar.jsx';
 import Hero from '@/sections/Hero.jsx';
@@ -12,21 +13,23 @@ import Footer from '@/sections/Footer.jsx';
 
 function App() {
   return (
-    <div id="top">
-      <SkipLink href="#main">{site.nav.skipLinkLabel}</SkipLink>
-      <Navbar />
-      {/* Focused only by the skip link; no ring around the whole page region. */}
-      <main id="main" tabIndex={-1} className="focus:outline-none">
-        <Hero />
-        <QuickFacts />
-        <Work />
-        <About />
-        <Skills />
-        <Experience />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <PaletteProvider>
+      <div id="top">
+        <SkipLink href="#main">{site.nav.skipLinkLabel}</SkipLink>
+        <Navbar />
+        {/* Focused only by the skip link; no ring around the whole page region. */}
+        <main id="main" tabIndex={-1} className="focus:outline-none">
+          <Hero />
+          <QuickFacts />
+          <Work />
+          <About />
+          <Skills />
+          <Experience />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </PaletteProvider>
   );
 }
 

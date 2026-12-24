@@ -9,6 +9,7 @@ import DetectionLog from '@/sections/hero/DetectionLog.jsx';
 import { useReducedMotion } from '@/hooks/useReducedMotion.js';
 import { gsap, useGSAP } from '@/lib/gsap.js';
 import { DUR, EASE } from '@/lib/motion.js';
+import { shortcutLabel } from '@/lib/platform.js';
 import ScanViewport from '@/sections/hero/ScanViewport.jsx';
 import { getProjectLinkProps } from '@/sections/work/caseStudies.js';
 import { useHeroScan } from '@/sections/hero/useHeroScan.js';
@@ -100,8 +101,9 @@ function Hero() {
             <Button variant="secondary" href={links.resume} external>
               {site.hero.resumeCta}
             </Button>
-            <span className="hidden text-mono-label text-text-muted sm:inline">
-              {site.hero.searchHint}
+            {/* Not on touch screens, which have no keys to press. */}
+            <span className="hidden text-mono-label text-text-muted sm:pointer-fine:inline">
+              {site.hero.searchHint(shortcutLabel)}
             </span>
           </div>
         </div>

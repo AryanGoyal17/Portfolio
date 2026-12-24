@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import Button from '@/components/Button/Button.jsx';
 import Container from '@/components/Container/Container.jsx';
 import DetectionFrame from '@/components/DetectionFrame/DetectionFrame.jsx';
@@ -9,9 +9,11 @@ import { site } from '@/data/site.js';
 import { links, navLinks } from '@/data/links.js';
 import { useActiveSection } from '@/hooks/useActiveSection.js';
 import { useFocusTrap } from '@/hooks/useFocusTrap.js';
+import { usePalette } from '@/hooks/usePalette.js';
 import { useReducedMotion } from '@/hooks/useReducedMotion.js';
 import { gsap, useGSAP } from '@/lib/gsap.js';
 import { DUR, EASE } from '@/lib/motion.js';
+import { shortcutLabel } from '@/lib/platform.js';
 
 const sectionIds = navLinks.map((link) => link.href.slice(1));
 
@@ -19,10 +21,6 @@ const sectionIds = navLinks.map((link) => link.href.slice(1));
 const LG_QUERY = '(width >= 64rem)';
 /** Vertical slide of the mobile sheet on open/close, in px (spec: 8px). */
 const SHEET_SLIDE = 8;
-
-function handleSearchClick() {
-  // TODO: opens the command palette — later part.
-}
 
 /**
  * One centre nav link. The active one is framed by small corner brackets that snap in when
@@ -193,11 +191,15 @@ function MobileMenu({ id, open, activeId, onLinkClick, sheetRef }) {
 
 /**
  * Open state and behaviour of the mobile menu: focus trap + Esc, body scroll lock, closing
- * on link click (then scrolling to the section) and when the window grows to lg.
+ * on link click (then scrolling to the section), when the window grows to lg and when the
+ * command palette opens.
  */
-function useMobileMenu({ buttonRef, sheetRef }) {
+function useMobileMenu({ buttonRef, sheetRef, paletteOpen }) {
   const [open, setOpen] = useState(false);
   const pendingHref = useRef(null);
+
+  // Left open under the palette, the menu's focus trap would take the palette's Tab and Esc.
+  if (open && paletteOpen) setOpen(false);
 
   const close = useCallback(() => setOpen(false), []);
   const toggle = useCallback(() => setOpen((value) => !value), []);
@@ -283,9 +285,20 @@ function Navbar() {
   const activeId = useActiveSection(sectionIds);
   const menuButtonRef = useRef(null);
   const sheetRef = useRef(null);
-  const menu = useMobileMenu({ buttonRef: menuButtonRef, sheetRef });
+  const palette = usePalette();
+  const menu = useMobileMenu({
+    buttonRef: menuButtonRef,
+    sheetRef,
+    paletteOpen: palette.isOpen,
+  });
   const sheetId = useId();
   const MenuIcon = menu.open ? X : Menu;
+
+  function handleSearchClick(event) {
+    // The palette gives focus back to what had it. Safari does not focus a clicked button.
+    event.currentTarget.focus({ preventScroll: true });
+    palette.open();
+  }
 
   return (
     <>
@@ -325,12 +338,26 @@ function Navbar() {
               variant="secondary"
               size="sm"
               onClick={handleSearchClick}
+              onPointerEnter={palette.preload}
+              onFocus={palette.preload}
               aria-label={nav.searchAriaLabel}
-              className="text-mono-label max-lg:h-11 max-lg:w-11 max-lg:px-0 lg:px-3"
+              aria-keyshortcuts="Control+K Meta+K"
+              className="text-mono-label max-lg:h-11 max-lg:min-w-11 max-lg:px-2 lg:px-3"
             >
+              {/* Below lg only the shortcut, or an icon where it is no use (touch screens) or
+                  "Ctrl K" has no room (below sm). */}
+              <Search
+                size={18}
+                strokeWidth={1.75}
+                aria-hidden="true"
+                className="sm:pointer-fine:hidden lg:hidden"
+              />
               <span className="hidden lg:inline">{nav.searchLabel}</span>
-              <Kbd accent className="max-lg:border-0 max-lg:px-0 max-lg:text-mono-label">
-                {nav.searchShortcut}
+              <Kbd
+                accent
+                className="max-lg:text-mono-label max-lg:border-0 max-lg:px-0 max-sm:hidden max-lg:not-pointer-fine:hidden"
+              >
+                {shortcutLabel}
               </Kbd>
             </Button>
             <Button

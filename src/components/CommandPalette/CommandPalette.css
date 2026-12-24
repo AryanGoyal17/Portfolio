@@ -1,0 +1,15 @@
+/* Spacing inside the wrappers cmdk adds itself, which take no className. Gaps, not margins:
+   groups without a match stay on the page, hidden. */
+@layer components {
+  .command-palette [cmdk-list-sizer] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 4.5);
+  }
+
+  .command-palette [cmdk-group-items] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 0.5);
+  }
+}

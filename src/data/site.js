@@ -45,7 +45,8 @@ export const site = {
   hero: {
     primaryCta: 'View work',
     resumeCta: 'Résumé (PDF)',
-    searchHint: 'or press ⌘K to ask',
+    // The component passes the shortcut's label on this device: "⌘K" or "Ctrl K".
+    searchHint: (shortcut) => `or press ${shortcut} to ask`,
   },
   // Hero scan viewport (decorative "detection" panel next to the intro).
   scan: {
@@ -69,7 +70,6 @@ export const site = {
   nav: {
     homeLabel: 'Aryan Goyal — home',
     searchLabel: 'Search',
-    searchShortcut: '⌘K',
     searchAriaLabel: 'Open search',
     resumeLabel: 'Résumé',
     menuLabel: 'Menu',
@@ -209,5 +209,59 @@ export const site = {
       'No GPUs were harmed in this build.',
       'Loss went down. Mostly.',
     ],
+  },
+  // Command palette (Ctrl K, or the search button in the navbar).
+  palette: {
+    // Accessible name of the dialog and its input.
+    label: 'Search or ask',
+    placeholder: 'Search, or ask about my work',
+    closeLabel: 'Close search',
+    escHint: 'esc',
+    // Accessible name of the list of rows.
+    resultsLabel: 'Results',
+    noResults: 'Nothing found.',
+    headings: { ask: 'ask', go: 'go to', do: 'do' },
+    // Last row while typing. The suggested questions and their answers are in answers.js.
+    askTyped: (question) => `Ask: ${question}`,
+    // Small text at the end of a row.
+    askRowHint: 'ask',
+    caseStudyHint: 'case study',
+    newTabHint: 'new tab',
+    // Actions. `keywords`: other words that find the row. A row is left out while its link or
+    // address in links.js is a [placeholder].
+    resume: { label: 'Open résumé (PDF)', keywords: ['cv', 'resume'] },
+    copyEmail: { label: 'Copy email address' },
+    // Shown in place of the label after copying, and what screen readers say.
+    copied: 'Copied',
+    copiedStatus: 'Email address copied',
+    // Screen readers only, when the browser does not allow copying; the row shows the address.
+    copyFailedStatus: (email) => `Copying did not work. The address is ${email}`,
+    github: { label: 'GitHub' },
+    linkedin: { label: 'LinkedIn' },
+    switchTheme: {
+      toLight: 'Switch to light mode',
+      toDark: 'Switch to dark mode',
+      keywords: ['theme', 'dark', 'light'],
+    },
+    // Footer: what the arrow keys and Enter do, and that questions work too.
+    moveHint: 'move',
+    openHint: 'open',
+    askHint: 'Type a question to ask',
+    // The view with an answer.
+    ask: {
+      // Top bar on phones.
+      title: 'Ask about my work',
+      backLabel: 'Back to search',
+      // Placeholder and accessible name of the input.
+      inputLabel: 'Ask a follow-up',
+      submitLabel: 'Ask',
+      // Before the links to the parts of the page an answer comes from.
+      foundIn: 'found in',
+      preparedNote: 'Prepared answer.',
+      // Shown when no answer matches the question.
+      fallback: "I can't answer that one right now.",
+      // Email link (LinkedIn while links.js has no address); the component appends " →".
+      contactCta: 'Ask Aryan instead',
+    },
   },
 };
