@@ -14,7 +14,7 @@ function Contact() {
   const { contact } = site;
 
   return (
-    <Container as="section" id="contact" aria-labelledby={TITLE_ID} className="mt-12 lg:mt-18">
+    <Container as="section" id="contact" aria-labelledby={TITLE_ID}>
       <div className="flex flex-wrap items-center justify-between gap-6 rounded-lg border border-border bg-surface px-5 py-5 sm:px-8 sm:py-7">
         <div className="flex flex-col gap-1.5">
           <h2 id={TITLE_ID} className="text-heading-2 text-text">

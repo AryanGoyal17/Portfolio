@@ -6,7 +6,7 @@ import ProjectCard from '@/components/ProjectCard/ProjectCard.jsx';
 import SectionHeader from '@/components/SectionHeader/SectionHeader.jsx';
 import VisuallyHidden from '@/components/VisuallyHidden/VisuallyHidden.jsx';
 import { site } from '@/data/site.js';
-import { filters, projectCount, projects } from '@/data/projects.js';
+import { featuredProjects, filters, projectCount } from '@/data/projects.js';
 import { useReducedMotion } from '@/hooks/useReducedMotion.js';
 import { Flip, gsap, useGSAP } from '@/lib/gsap.js';
 import { DUR, EASE } from '@/lib/motion.js';
@@ -16,19 +16,17 @@ const DEFAULT_FILTER = 'all';
 const SECTION_HASH = '#work';
 const HASH_PATTERN = /^#work\?filter=([\w-]+)$/;
 
-// Featured first, then by `order`. Every filter shows a subset in this same DOM order, so
-// switching filters only toggles visibility and Flip never has to reorder elements.
-const ORDERED_PROJECTS = [...projects].sort(
-  (a, b) => Number(b.featured) - Number(a.featured) || a.order - b.order,
-);
+// The grid only ever holds featured projects, sorted by `order`. Every filter shows a subset in
+// this same DOM order, so switching filters only toggles visibility and Flip never has to
+// reorder elements.
 
-/** "all" shows the featured projects; a category shows every project in it. */
+/** For a featured project: "all" shows every card; a category shows the cards in it. */
 function isVisible(project, filterId) {
-  return filterId === DEFAULT_FILTER ? project.featured : project.category === filterId;
+  return filterId === DEFAULT_FILTER || project.category === filterId;
 }
 
 function countVisible(filterId) {
-  return ORDERED_PROJECTS.filter((project) => isVisible(project, filterId)).length;
+  return featuredProjects.filter((project) => isVisible(project, filterId)).length;
 }
 
 /** Filter id from a "#work?filter=vision" hash, or null. */
@@ -108,14 +106,15 @@ function Work() {
 
   // Links marked data-reveal-project (the hero intro highlights and detection-log rows) point
   // at a card. If the current filter hides that card, the jump is cancelled and the filter
-  // goes back to All; the effect below then follows the link once the card is rendered.
+  // goes back to All, which shows every card; the effect below then follows the link once the
+  // card is rendered. Projects that are not featured have no card, so their links are left alone.
   // Re-registered every render so it always sees the current filter.
   useEffect(() => {
     function handleClick(event) {
       const link = event.target.closest?.('a[data-reveal-project]');
       if (!link) return;
-      const project = ORDERED_PROJECTS.find((item) => item.id === link.dataset.revealProject);
-      if (!project || isVisible(project, filter) || !isVisible(project, DEFAULT_FILTER)) return;
+      const project = featuredProjects.find((item) => item.id === link.dataset.revealProject);
+      if (!project || isVisible(project, filter)) return;
       event.preventDefault();
       pendingReveal.current = project.id;
       selectFilter(DEFAULT_FILTER);
@@ -143,7 +142,7 @@ function Work() {
       as="section"
       id="work"
       aria-labelledby={TITLE_ID}
-      className="flex flex-col gap-6 overflow-x-clip pb-12 lg:pb-18"
+      className="flex flex-col gap-6 overflow-x-clip pb-16 lg:pb-24"
     >
       <SectionHeader id={TITLE_ID} title={site.work.title}>
         <div role="group" aria-label={site.work.filterGroupLabel} className="flex flex-wrap gap-2">
@@ -161,7 +160,7 @@ function Work() {
 
       {/* relative: leaving cards are positioned absolutely inside the grid while they fade. */}
       <ul ref={gridRef} className="relative grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {ORDERED_PROJECTS.map((project) => (
+        {featuredProjects.map((project) => (
           <li key={project.id} className={isVisible(project, filter) ? undefined : 'hidden'}>
             <ProjectCard project={project} />
           </li>

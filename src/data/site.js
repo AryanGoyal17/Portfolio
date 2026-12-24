@@ -2,7 +2,9 @@
 // components read from here, so no component code needs to change. Keep `[placeholder]` text
 // until the real value is known. Intro parts render in order: `text` parts are plain copy,
 // `highlight` parts get a detection box with the tag "{label} {confidence}" and link to
-// `#project-{projectId}` (the id must match a project in projects.js).
+// `#project-{projectId}` (the id must match a project in projects.js). In `about`, add or edit
+// one string per paragraph and one `now` item per block. In `experience`, put the newest item
+// first and set `current: true` only on what is ongoing.
 
 export const site = {
   name: 'Aryan Goyal',
@@ -90,6 +92,71 @@ export const site = {
     // Label before each project card's result line.
     resultLabel: 'Result:',
   },
+  about: {
+    title: 'About',
+    paragraphs: [
+      'I like models that have to work outside a notebook: on noisy brain signals, on a small computer strapped to a drone, or behind a website people are actually using.',
+      "I'm in my 2nd year of AI & Data Science at Thapar. I learn best by building something, measuring it, and writing down what broke.",
+      "I'm looking for an ML or AI internship where I can own one small piece end to end.",
+    ],
+    now: {
+      title: 'Now',
+      updated: 'updated Dec 2026',
+      items: [
+        { label: 'writing', text: 'EEG decoding paper, first author', status: 'under submission' },
+        { label: 'building', text: 'Survivor detection for the NIDAR drone', status: '2026–27' },
+        { label: 'learning', text: 'Visual tracking, by building VISTA', status: 'in progress' },
+      ],
+    },
+  },
+  experience: {
+    title: 'Experience',
+    items: [
+      {
+        dates: 'Jul 2026 – now',
+        role: 'Core Member',
+        org: 'LEAD Society, TIET',
+        summary:
+          'Built the platform for the OBSCURA CTF with two teammates, and taught the two-day ML workshop for first-years. Member since [2025].',
+        current: true,
+      },
+      {
+        dates: 'Jun – Sep 2026',
+        role: 'AI/ML Summer School',
+        org: 'IIT Guwahati',
+        summary:
+          'Finished a five-task ML capstone: classification, regression, clustering and a PyTorch CNN.',
+      },
+      {
+        dates: 'Apr – Jun 2026',
+        role: 'Contributor',
+        org: 'GirlScript Summer of Code',
+        summary:
+          'Added the keep_rows_with_nulls pipeline step to arnio and fixed a bug in its quality checks.',
+      },
+      {
+        dates: '[dates]',
+        role: 'Member',
+        org: 'Society of Intelligent Systems, TIET',
+        summary: '[One line: what you work on there.]',
+      },
+    ],
+    education: {
+      title: 'Education',
+      degree: 'B.E. AI & Data Science',
+      school: 'Thapar Institute, Patiala',
+      meta: '2025 – 2029 · CGPA 9.79',
+      summary: 'B.E. AI & Data Science, Thapar Institute, Patiala, 2025 to 2029, CGPA 9.79',
+    },
+    awards: {
+      title: 'Awards and certificates',
+      items: [
+        { name: 'TIET Merit-II scholarship', date: '2026–27' },
+        { name: 'Azure Fundamentals, AZ-900', date: 'Jul 2026' },
+      ],
+    },
+    resumeCta: 'Full résumé (PDF)',
+  },
   contact: {
     heading: 'Hiring for an ML internship?',
     line: 'I reply within a day. [email]',
@@ -105,5 +172,11 @@ export const site = {
     builtWith: 'Built with React, Vite and GSAP',
     // Link to the top of the page; the component appends " ↑".
     backToTop: 'Back to top',
+    // Short closing lines, one string each.
+    lines: [
+      'Trained on coffee and stack traces.',
+      'No GPUs were harmed in this build.',
+      'Loss went down. Mostly.',
+    ],
   },
 };
