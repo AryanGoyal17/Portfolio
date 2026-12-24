@@ -10,13 +10,14 @@ import { useReducedMotion } from '@/hooks/useReducedMotion.js';
 import { gsap, useGSAP } from '@/lib/gsap.js';
 import { DUR, EASE } from '@/lib/motion.js';
 import ScanViewport from '@/sections/hero/ScanViewport.jsx';
+import { getProjectLinkProps } from '@/sections/work/caseStudies.js';
 import { useHeroScan } from '@/sections/hero/useHeroScan.js';
 
 /** Start scale of the corner pulse replayed on an intro highlight on hover / keyboard focus. */
 const PULSE_SCALE = 1.08;
 
 /**
- * One intro highlight: a locked DetectionFrame linking to its project card. On hover and
+ * One intro highlight: a locked DetectionFrame linking to its case study. On hover and
  * keyboard focus the phrase turns accent-hover and its corners replay a short snap pulse
  * (none under reduced motion). The native cursor is left as is.
  */
@@ -42,8 +43,7 @@ function Highlight({ part }) {
   return (
     <a
       ref={linkRef}
-      href={`#project-${part.projectId}`}
-      data-reveal-project={part.projectId}
+      {...getProjectLinkProps(part.projectId)}
       onMouseEnter={pulse}
       onFocus={handleFocus}
       // The ::before strip stretches the hit area to var(--tap-min) (44px) tall; the intro's
@@ -63,7 +63,7 @@ function Highlight({ part }) {
   );
 }
 
-/** Intro paragraph: plain text parts, and highlight parts as framed links to their project card. */
+/** Intro paragraph: plain text parts, and highlight parts as framed links to their case study. */
 function Intro({ parts }) {
   return (
     <p className="text-body-l leading-[2.5] text-text-secondary">

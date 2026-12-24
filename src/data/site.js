@@ -80,17 +80,40 @@ export const site = {
   photoAlt: 'Aryan Goyal',
   work: {
     title: 'Selected work',
-    // Link under the grid; the component appends " ({total projects}) →".
+    // Button under the grid that opens the full list; the component appends
+    // " ({total projects}) ↓". Also the accessible name of that list.
     allProjectsLabel: 'All projects',
     // Accessible name of the filter chip group.
     filterGroupLabel: 'Filter projects',
-    // Screen-reader announcement after a filter is chosen.
-    filterStatus: (count) => `Showing ${count} ${count === 1 ? 'project' : 'projects'}`,
+    // Column headings of the full project list.
+    tableHeadings: { run: 'Run', project: 'Project', type: 'Type', status: 'Status', link: 'Link' },
+    // Shown in the list instead of a link that has no address yet.
+    linkPending: 'soon',
+    // Screen-reader announcement after a filter is chosen: cards, then rows in the full list.
+    filterStatus: (cards, rows) =>
+      `Showing ${cards} featured ${cards === 1 ? 'project' : 'projects'} and ${rows} ${rows === 1 ? 'project' : 'projects'} in the list`,
     // Detection tag shown above a project card on hover / keyboard focus ("project 0.98").
     cardTag: 'project',
     cardConfidence: 0.98,
     // Label before each project card's result line.
     resultLabel: 'Result:',
+    // Case study dialog. The text of each case study is in projects.js.
+    caseStudy: {
+      dialogLabel: (title) => `Case study: ${title}`,
+      closeLabel: 'Close case study',
+      escHint: 'esc',
+      problemTitle: 'Problem',
+      approachTitle: 'Approach',
+      resultTitle: 'Result',
+      changeTitle: 'What I would change',
+      copyLink: 'Copy link',
+      copied: 'Copied',
+      // Read out by screen readers after copying.
+      copiedStatus: 'Link copied',
+      // Shown in front of the address when the browser does not allow copying.
+      copyFailed: 'Copying did not work. Here is the link:',
+      nextLabel: 'Next project',
+    },
   },
   about: {
     title: 'About',

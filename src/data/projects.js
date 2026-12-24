@@ -14,7 +14,8 @@
  *
  * @typedef {object} ProjectLink
  * @property {string} label        Link text, e.g. "Case study", "Paper", "Code", "Live".
- * @property {string} href         Target URL ("#" until the real page/link exists).
+ * @property {string} href         Target URL ("#" until the real page/link exists). A "Case study"
+ *   link is `#case-{id}` with this project's id.
  * @property {'primary' | 'secondary'} kind  primary = accent "Case study →"; secondary = muted.
  *
  * @typedef {object} CaseStudyFact
@@ -70,7 +71,7 @@ export const projects = [
     stack: ['python', 'pytorch', '[mne]'],
     media: { src: null, alt: '[placeholder]', label: 'Pipeline figure' },
     links: [
-      { label: 'Case study', href: '#', kind: 'primary' },
+      { label: 'Case study', href: '#case-eeg', kind: 'primary' },
       { label: 'Paper', href: '#', kind: 'secondary' },
     ],
     caseStudy: {
@@ -110,7 +111,7 @@ export const projects = [
     stack: ['python', 'yolo', '[ros 2]'],
     media: { src: null, alt: '[placeholder]', label: 'Detection clip' },
     links: [
-      { label: 'Case study', href: '#', kind: 'primary' },
+      { label: 'Case study', href: '#case-nidar', kind: 'primary' },
       { label: 'Code', href: '#', kind: 'secondary' },
     ],
     caseStudy: {
@@ -150,7 +151,7 @@ export const projects = [
     stack: ['react', 'node', 'supabase'],
     media: { src: null, alt: '[placeholder]', label: 'Screenshot' },
     links: [
-      { label: 'Case study', href: '#', kind: 'primary' },
+      { label: 'Case study', href: '#case-ctf', kind: 'primary' },
       { label: 'Live', href: '#', kind: 'secondary' },
     ],
     caseStudy: {

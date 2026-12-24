@@ -1,12 +1,13 @@
 import DetectionFrame from '@/components/DetectionFrame/DetectionFrame.jsx';
 import { getProjectById } from '@/data/projects.js';
 import { site } from '@/data/site.js';
+import { getProjectLinkProps } from '@/sections/work/caseStudies.js';
 
 const highlights = site.intro.filter((part) => part.type === 'highlight');
 
 /**
  * Hero detection log (docs/design-spec.md section 2, right column item 2): one row per
- * intro highlight, linking to its project card. Each row's link is an interactive
+ * intro highlight, linking to its case study. Each row's link is an interactive
  * DetectionFrame (no tag): brackets snap in on hover and keyboard focus (spec section 4).
  */
 function DetectionLog() {
@@ -28,9 +29,7 @@ function DetectionLog() {
               as="a"
               variant="block"
               interactive
-              href={`#project-${part.projectId}`}
-              // Work resets its filter to All first if this card is filtered out.
-              data-reveal-project={part.projectId}
+              {...getProjectLinkProps(part.projectId)}
               className="group flex min-h-11 items-center justify-between gap-3 px-4 py-2.5 no-underline transition-colors duration-(--dur-fast) ease-(--ease-standard) hover:bg-surface-raised focus-visible:bg-surface-raised"
             >
               <span className="whitespace-pre-wrap">

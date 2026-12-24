@@ -1,0 +1,11 @@
+/*
+ * The brackets around a project name answer to the whole table row, not just to the name
+ * (DetectionFrame's own hover rule covers only the frame itself).
+ */
+@layer components {
+  .project-row:hover .detect-frame__brackets,
+  .project-row:has(:focus-visible) .detect-frame__brackets {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

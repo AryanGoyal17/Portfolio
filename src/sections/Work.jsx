@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import Button from '@/components/Button/Button.jsx';
 import Chip from '@/components/Chip/Chip.jsx';
 import Container from '@/components/Container/Container.jsx';
@@ -6,27 +6,34 @@ import ProjectCard from '@/components/ProjectCard/ProjectCard.jsx';
 import SectionHeader from '@/components/SectionHeader/SectionHeader.jsx';
 import VisuallyHidden from '@/components/VisuallyHidden/VisuallyHidden.jsx';
 import { site } from '@/data/site.js';
-import { featuredProjects, filters, projectCount } from '@/data/projects.js';
+import { featuredProjects, filters, projectCount, projects } from '@/data/projects.js';
 import { useReducedMotion } from '@/hooks/useReducedMotion.js';
 import { Flip, gsap, useGSAP } from '@/lib/gsap.js';
 import { DUR, EASE } from '@/lib/motion.js';
+import CaseStudy from '@/sections/work/CaseStudy.jsx';
+import ProjectTable from '@/sections/work/ProjectTable.jsx';
+import { useCaseStudyAddress } from '@/sections/work/useCaseStudyAddress.js';
 
 const TITLE_ID = 'work-title';
 const DEFAULT_FILTER = 'all';
 const SECTION_HASH = '#work';
 const HASH_PATTERN = /^#work\?filter=([\w-]+)$/;
+/** Anchor of the full project list: #projects opens it and scrolls to it. */
+const LIST_ID = 'projects';
+
+const allProjects = [...projects].sort((a, b) => a.order - b.order);
 
 // The grid only ever holds featured projects, sorted by `order`. Every filter shows a subset in
 // this same DOM order, so switching filters only toggles visibility and Flip never has to
 // reorder elements.
 
-/** For a featured project: "all" shows every card; a category shows the cards in it. */
+/** Same rule for cards and table rows: "all" shows everything, a category what is in it. */
 function isVisible(project, filterId) {
   return filterId === DEFAULT_FILTER || project.category === filterId;
 }
 
-function countVisible(filterId) {
-  return featuredProjects.filter((project) => isVisible(project, filterId)).length;
+function countVisible(list, filterId) {
+  return list.filter((project) => isVisible(project, filterId)).length;
 }
 
 /** Filter id from a "#work?filter=vision" hash, or null. */
@@ -41,8 +48,13 @@ function writeFilterToHash(filterId) {
   window.history.replaceState(null, '', hash);
 }
 
+function isListHash() {
+  return window.location.hash === `#${LIST_ID}`;
+}
+
 /**
- * Selected work: section header with filter chips, project grid, "All projects (n) →" link.
+ * Selected work: section header with filter chips, project grid, and the "All projects (n)"
+ * button that opens the full list (ProjectTable) under it. The filter applies to both.
  * Grid: 1 column, 2 from sm, 3 from lg; cards fill their row so heights match.
  * Filter changes animate with GSAP Flip (instant under reduced motion), are announced in a
  * polite live region, and are kept in the URL as #work?filter={id}.
@@ -50,6 +62,9 @@ function writeFilterToHash(filterId) {
 function Work() {
   const [filter, setFilter] = useState(() => readFilterFromHash() ?? DEFAULT_FILTER);
   const [status, setStatus] = useState('');
+  const [listOpen, setListOpen] = useState(isListHash);
+  const caseStudy = useCaseStudyAddress();
+  const tableId = useId();
   const reducedMotion = useReducedMotion();
   const gridRef = useRef(null);
   const flipState = useRef(null);
@@ -57,18 +72,36 @@ function Work() {
   const pendingReveal = useRef(null);
 
   // A shared "#work?filter=…" link has no element with that id, so the browser does not
-  // scroll to the section by itself. Jump instantly like a normal anchor on page load, once
-  // fonts have loaded so the position above does not shift afterwards.
+  // scroll to the section by itself; "#projects" has one, but only after React has rendered.
+  // Jump instantly like a normal anchor on page load, once fonts have loaded so the position
+  // above does not shift afterwards.
   useEffect(() => {
-    if (!readFilterFromHash()) return undefined;
+    const targetId = readFilterFromHash() ? 'work' : isListHash() && LIST_ID;
+    if (!targetId) return undefined;
     let cancelled = false;
     document.fonts.ready.then(() => {
-      if (!cancelled) document.getElementById('work')?.scrollIntoView({ behavior: 'instant' });
+      if (!cancelled) document.getElementById(targetId)?.scrollIntoView({ behavior: 'instant' });
     });
     return () => {
       cancelled = true;
     };
   }, []);
+
+  // A link to #projects while the page is open: the browser scrolls there, the list opens.
+  useEffect(() => {
+    function handleHashChange() {
+      if (isListHash()) setListOpen(true);
+    }
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  function toggleList() {
+    // A closed list must not keep #projects in the address: a reload would open it again, and
+    // following the same link a second time would not count as a change.
+    if (listOpen && isListHash()) writeFilterToHash(filter);
+    setListOpen(!listOpen);
+  }
 
   // Runs after React has toggled the cards' visibility for the new filter.
   useGSAP(
@@ -100,12 +133,17 @@ function Work() {
     }
 
     setFilter(filterId);
-    setStatus(site.work.filterStatus(countVisible(filterId)));
+    setStatus(
+      site.work.filterStatus(
+        countVisible(featuredProjects, filterId),
+        countVisible(allProjects, filterId),
+      ),
+    );
     writeFilterToHash(filterId);
   }
 
-  // Links marked data-reveal-project (the hero intro highlights and detection-log rows) point
-  // at a card. If the current filter hides that card, the jump is cancelled and the filter
+  // Links marked data-reveal-project (hero links to a project without a case study) point at a
+  // card. If the current filter hides that card, the jump is cancelled and the filter
   // goes back to All, which shows every card; the effect below then follows the link once the
   // card is rendered. Projects that are not featured have no card, so their links are left alone.
   // Re-registered every render so it always sees the current filter.
@@ -167,11 +205,26 @@ function Work() {
         ))}
       </ul>
 
-      {/* TODO: point at the full project list once it exists (later part). */}
-      {/* -ml-1.5 cancels the text button's side padding so the label lines up with the grid. */}
-      <Button href="#" variant="text" className="-ml-1.5 self-start">
-        {site.work.allProjectsLabel} ({projectCount})<span aria-hidden="true">→</span>
-      </Button>
+      <div id={LIST_ID} className="scroll-mt-[calc(var(--nav-height)+var(--space-5))]">
+        {/* -ml-1.5 cancels the text button's side padding so the label lines up with the grid. */}
+        <Button
+          variant="text"
+          onClick={toggleList}
+          aria-expanded={listOpen}
+          aria-controls={tableId}
+          className="-ml-1.5"
+        >
+          {site.work.allProjectsLabel} ({projectCount})
+          <span aria-hidden="true">{listOpen ? '↑' : '↓'}</span>
+        </Button>
+        <ProjectTable
+          id={tableId}
+          open={listOpen}
+          projects={allProjects.filter((project) => isVisible(project, filter))}
+        />
+      </div>
+
+      <CaseStudy project={caseStudy.project} onClose={caseStudy.close} />
     </Container>
   );
 }

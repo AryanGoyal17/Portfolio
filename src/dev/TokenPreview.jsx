@@ -1,8 +1,9 @@
-import { useState, useSyncExternalStore } from 'react';
-import { ArrowRight, Download, Mail } from 'lucide-react';
+import { useId, useState, useSyncExternalStore } from 'react';
+import { ArrowRight, Download, Mail, X } from 'lucide-react';
 import Button from '@/components/Button/Button.jsx';
 import Chip from '@/components/Chip/Chip.jsx';
 import Container from '@/components/Container/Container.jsx';
+import Dialog from '@/components/Dialog/Dialog.jsx';
 import Kbd from '@/components/Kbd/Kbd.jsx';
 import ProjectCard from '@/components/ProjectCard/ProjectCard.jsx';
 import SectionHeader from '@/components/SectionHeader/SectionHeader.jsx';
@@ -369,6 +370,52 @@ function ProjectCardSamples() {
   );
 }
 
+function DialogSample() {
+  const [open, setOpen] = useState(false);
+  const fieldId = useId();
+
+  return (
+    <>
+      <h3 className="text-heading-3 text-text mt-10 mb-4">Dialog</h3>
+      <Sample label="modal · Tab stays inside · Esc, backdrop or close button closes">
+        <Button variant="secondary" onClick={() => setOpen(true)}>
+          Open dialog
+        </Button>
+        <Dialog
+          open={open}
+          onClose={() => setOpen(false)}
+          label="Sample dialog"
+          className="bg-surface border-border-strong shadow-overlay top-12 w-[calc(100%-2*var(--space-4))] max-w-lg rounded-lg border"
+        >
+          <div className="p-5">
+            <div className="flex items-center justify-between gap-4">
+              <h4 className="text-heading-3 text-text">Sample dialog</h4>
+              <Button
+                variant="secondary"
+                size="tap"
+                onClick={() => setOpen(false)}
+                aria-label="Close"
+                className="w-(--tap-min) px-0!"
+              >
+                <X size={18} strokeWidth={1.75} aria-hidden="true" />
+              </Button>
+            </div>
+            <label htmlFor={fieldId} className="text-label text-text mt-5 block">
+              Text field (data-autofocus)
+            </label>
+            <input
+              id={fieldId}
+              type="text"
+              data-autofocus
+              className="bg-surface-sunken border-border-strong text-body text-text mt-2 h-(--tap-min) w-full rounded-md border px-3"
+            />
+          </div>
+        </Dialog>
+      </Sample>
+    </>
+  );
+}
+
 function TokenPreview() {
   const theme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot);
 
@@ -412,6 +459,7 @@ function TokenPreview() {
           <ButtonSamples />
           <SmallComponentSamples />
           <ProjectCardSamples />
+          <DialogSample />
         </div>
       </Section>
     </div>
