@@ -4,6 +4,8 @@ import Navbar from '@/sections/Navbar.jsx';
 import Hero from '@/sections/Hero.jsx';
 import QuickFacts from '@/sections/QuickFacts.jsx';
 import Work from '@/sections/Work.jsx';
+import About from '@/sections/About.jsx';
+import Experience from '@/sections/Experience.jsx';
 import Contact from '@/sections/Contact.jsx';
 import Footer from '@/sections/Footer.jsx';
 
@@ -17,8 +19,9 @@ function App() {
         <Hero />
         <QuickFacts />
         <Work />
-        {/* TODO (Part 2): About, Skills and Experience go here (ids about / skills /
-            experience). sections/LaterSection.jsx is the placeholder kept for them. */}
+        <About />
+        {/* TODO (Part 2): Skills goes here (id skills). */}
+        <Experience />
         <Contact />
       </main>
       <Footer />
