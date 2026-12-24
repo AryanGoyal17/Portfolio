@@ -73,7 +73,7 @@ docs/            design system, spec, mockups (read-only reference)
 ## Progress
 
 Current part: **Part 2 — sections, case studies, palette, chatbot, intro**.
-Completed substeps: through 13.3.
+Completed substeps: through 15.3.
 
 ## Visual checks
 
