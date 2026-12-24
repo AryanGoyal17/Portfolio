@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Asking on a phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder{color:#8B95A1;opacity:1}
+a{color:#5EEAD4}a:hover{color:#99F6E4}
+.dots{background-color:#0F1318;background-image:radial-gradient(#26303A 1px,transparent 1px);background-size:18px 18px}
+.box{position:relative}
+.c{position:absolute;width:10px;height:10px;border-color:#5EEAD4;border-style:solid;pointer-events:none}
+.tl{top:0;left:0;border-width:2px 0 0 2px}.tr{top:0;right:0;border-width:2px 2px 0 0}
+.bl{bottom:0;left:0;border-width:0 0 2px 2px}.br{bottom:0;right:0;border-width:0 2px 2px 0}
+.tag{position:absolute;top:-19px;left:0;background:#5EEAD4;color:#0B0D11;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;padding:1px 5px;white-space:nowrap;line-height:1.5}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #12161B; color: #E6EAEE; font-family: Inter, sans-serif; display: flex; flex-direction: column"><h1 style="position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%)">Ask on a phone</h1><div style="height: 64px; flex: none; padding: 0 8px 0 20px; border-bottom: 1px solid #1F252C; display: flex; align-items: center; justify-content: space-between"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">Ask about my work</span><button aria-label="Close" style="width: 44px; height: 44px; border: 0; background: none; color: #E6EAEE"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div><div style="flex: 1; min-height: 0"><div aria-live="polite" style="padding: 24px 20px; display: flex; flex-direction: column; gap: 16px"><p style="margin: 0; font-size: 18px; font-weight: 700; font-family: 'Space Grotesk', sans-serif">What has Aryan built with computer vision?</p><p style="margin: 0; font-size: 16px; line-height: 1.65; color: #E6EAEE">Two things so far. For the NIDAR competition he is building survivor detection for a rescue drone, which runs on a Raspberry Pi 5 with a depth camera. He is also building VISTA, a visual tracking project.</p><div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B95A1; ">found in</span><a href="#" style="min-height: 32px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 0 10px; border: 1px solid #1F3A36; border-radius: 4px; background: #0F1A19; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 12px">run_02 survivor detection</a><a href="#" style="min-height: 32px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 0 10px; border: 1px solid #1F3A36; border-radius: 4px; background: #0F1A19; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 12px">run_05 VISTA</a></div><div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px"><button style="min-height: 44px; padding: 8px 14px; border: 1px solid #2A323B; border-radius: 8px; background: none; color: #E6EAEE; font: 400 14px Inter, sans-serif; text-align: left">How does the drone detection work?</button><button style="min-height: 44px; padding: 8px 14px; border: 1px solid #2A323B; border-radius: 8px; background: none; color: #E6EAEE; font: 400 14px Inter, sans-serif; text-align: left">Can I see the code?</button></div></div></div><p style="margin: 0; padding: 0 20px 12px; font-size: 13px; line-height: 1.5; color: #8B95A1">AI answer, written only from this site. It can be wrong.</p><div style="flex: none; border-top: 1px solid #1F252C; padding: 12px 20px 20px; display: flex; gap: 8px"><label for="mq" style="position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden">Ask a follow-up</label><input id="mq" placeholder="Ask a follow-up" style="flex: 1; min-width: 0; height: 48px; box-sizing: border-box; border: 1px solid #2A323B; border-radius: 8px; background: #0B0D10; color: #E6EAEE; padding: 0 14px; font: 400 16px Inter, sans-serif"><button style="height: 48px; padding: 0 18px; border: 0; border-radius: 8px; background: #5EEAD4; color: #0B0D11; font: 600 14px Inter, sans-serif">Ask</button></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

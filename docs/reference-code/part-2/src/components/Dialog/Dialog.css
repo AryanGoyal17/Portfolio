@@ -1,0 +1,21 @@
+@layer components {
+  .dialog {
+    max-width: none;
+    max-height: none;
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+  }
+
+  .dialog::backdrop {
+    background-color: color-mix(in srgb, var(--bg) 75%, transparent);
+  }
+}
+
+/* The page behind a modal does not scroll, and does not jump when its scrollbar goes. */
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}

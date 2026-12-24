@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Palette, answering a question</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder{color:#8B95A1;opacity:1}
+a{color:#5EEAD4}a:hover{color:#99F6E4}
+.dots{background-color:#0F1318;background-image:radial-gradient(#26303A 1px,transparent 1px);background-size:18px 18px}
+.box{position:relative}
+.c{position:absolute;width:10px;height:10px;border-color:#5EEAD4;border-style:solid;pointer-events:none}
+.tl{top:0;left:0;border-width:2px 0 0 2px}.tr{top:0;right:0;border-width:2px 2px 0 0}
+.bl{bottom:0;left:0;border-width:0 0 2px 2px}.br{bottom:0;right:0;border-width:0 2px 2px 0}
+.tag{position:absolute;top:-19px;left:0;background:#5EEAD4;color:#0B0D11;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;padding:1px 5px;white-space:nowrap;line-height:1.5}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; min-height: 900px; box-sizing: border-box; background: #0B0D10; color: #E6EAEE; font-family: Inter, sans-serif; padding: 120px 16px 48px; display: flex; justify-content: center; align-items: flex-start"><h1 style="position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%)">Command palette</h1><div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; opacity: 0.28"><div style="border-bottom: 1px solid #1F252C; height: 72px"></div><div style="max-width: 1200px; box-sizing: border-box; margin: 0 auto; padding: 80px 32px; display: flex; gap: 32px"><div style="flex: 7"><p style="margin: 40px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 56px; line-height: 1.05; letter-spacing: -0.02em">Building ML systems that see, sense and ship.</p></div><div class="dots" style="flex: 5; height: 320px; border: 1px solid #2A323B; border-radius: 12px"></div></div></div><div role="dialog" aria-modal="true" aria-label="Search or ask" style="position: relative; width: 100%; max-width: 640px; background: #12161B; border: 1px solid #2A323B; border-radius: 12px; box-shadow: 0 24px 64px rgba(0,0,0,0.6); overflow: hidden; display: flex; flex-direction: column"><div style="height: 60px; padding: 0 20px; border-bottom: 1px solid #1F252C; display: flex; align-items: center; gap: 12px; color: #A3ADB8"><button aria-label="Back to search" style="width: 44px; height: 44px; margin-left: -12px; border: 0; background: none; color: #E6EAEE; font-size: 18px">←</button><label for="q" style="position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden">Ask a follow-up</label><input id="q" placeholder="Ask a follow-up" style="flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: #E6EAEE; font: 400 18px Inter, sans-serif"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3ADB8; border: 1px solid #39434E; border-radius: 4px; padding: 1px 6px">esc</span></div><div aria-live="polite" style="padding: 24px 20px; display: flex; flex-direction: column; gap: 16px"><p style="margin: 0; font-size: 18px; font-weight: 700; font-family: 'Space Grotesk', sans-serif">What has Aryan built with computer vision?</p><p style="margin: 0; font-size: 16px; line-height: 1.65; color: #E6EAEE">Two things so far. For the NIDAR competition he is building survivor detection for a rescue drone, which runs on a Raspberry Pi 5 with a depth camera. He is also building VISTA, a visual tracking project.</p><div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B95A1; ">found in</span><a href="#" style="min-height: 32px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 0 10px; border: 1px solid #1F3A36; border-radius: 4px; background: #0F1A19; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 12px">run_02 survivor detection</a><a href="#" style="min-height: 32px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 0 10px; border: 1px solid #1F3A36; border-radius: 4px; background: #0F1A19; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 12px">run_05 VISTA</a></div><div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px"><button style="min-height: 44px; padding: 8px 14px; border: 1px solid #2A323B; border-radius: 8px; background: none; color: #E6EAEE; font: 400 14px Inter, sans-serif; text-align: left">How does the drone detection work?</button><button style="min-height: 44px; padding: 8px 14px; border: 1px solid #2A323B; border-radius: 8px; background: none; color: #E6EAEE; font: 400 14px Inter, sans-serif; text-align: left">Can I see the code?</button></div></div><div style="border-top: 1px solid #1F252C; padding: 12px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; font-size: 13px; color: #8B95A1"><span>AI answer, written only from this site. It can be wrong.</span><a href="#" style="font-weight: 600; text-decoration: none">Ask Aryan instead →</a></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
