@@ -1,6 +1,8 @@
+import Intro from '@/components/Intro/Intro.jsx';
 import SkipLink from '@/components/SkipLink/SkipLink.jsx';
 import { PaletteProvider } from '@/context/PaletteContext.jsx';
 import { site } from '@/data/site.js';
+import { useInitialHash } from '@/hooks/useInitialHash.js';
 import Navbar from '@/sections/Navbar.jsx';
 import Hero from '@/sections/Hero.jsx';
 import QuickFacts from '@/sections/QuickFacts.jsx';
@@ -12,6 +14,8 @@ import Contact from '@/sections/Contact.jsx';
 import Footer from '@/sections/Footer.jsx';
 
 function App() {
+  useInitialHash();
+
   return (
     <PaletteProvider>
       <div id="top">
@@ -29,6 +33,7 @@ function App() {
         </main>
         <Footer />
       </div>
+      <Intro />
     </PaletteProvider>
   );
 }

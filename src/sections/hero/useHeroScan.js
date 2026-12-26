@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useReducedMotion } from '@/hooks/useReducedMotion.js';
 import { useSessionFlag } from '@/hooks/useSessionFlag.js';
 import { gsap, useGSAP } from '@/lib/gsap.js';
+import { introDone } from '@/lib/intro.js';
 import { DUR, EASE } from '@/lib/motion.js';
 
 /** sessionStorage key: the scan has already played in this tab. */
@@ -20,10 +21,10 @@ const ANIMATED_PROPS = 'opacity,transform,top';
 /**
  * Hero scan motion (docs/design-spec.md section 3, docs/design/reference/scan-storyboard.png).
  *
- * Plays once per session, after fonts are ready, unless reduced motion is on. Initial states
- * are set only here, so without JS, on a revisit or with reduced motion the static final
- * design shows. Only lines, brackets, tags, candidate boxes and log rows move; text never
- * hides. Elements are found by data attributes inside `scopeRef`:
+ * Plays once per session, after fonts are ready and the opening animation is over, unless
+ * reduced motion is on. Initial states are set only here, so without JS, on a revisit or with
+ * reduced motion the static final design shows. Only lines, brackets, tags, candidate boxes and
+ * log rows move; text never hides. Elements are found by data attributes inside `scopeRef`:
  * data-scan-text (text column), data-scan-line, data-candidate, data-target,
  * data-highlight (intro frames), data-log-row.
  *
@@ -51,7 +52,6 @@ export function useHeroScan(scopeRef) {
 
       const start = contextSafe(() => {
         if (cancelled || !scope) return;
-        setScanPlayed(true);
 
         const all = (selector) => [...scope.querySelectorAll(selector)];
         const textColumn = scope.querySelector('[data-scan-text]');
@@ -110,7 +110,7 @@ export function useHeroScan(scopeRef) {
           });
         };
 
-        const tl = gsap.timeline({ onComplete: finish });
+        const tl = gsap.timeline({ paused: true, onComplete: finish });
         timelineRef.current = tl;
 
         // a. Scan: both lines sweep top to bottom; candidates flicker twice, ending visible.
@@ -169,6 +169,14 @@ export function useHeroScan(scopeRef) {
           }
         });
         // c. Rest: onComplete hands every element back to its static CSS final state.
+
+        // The start state is already set, so the hero never flashes its final state while the
+        // intro fades out on top of it.
+        introDone.then(() => {
+          if (cancelled) return;
+          setScanPlayed(true);
+          tl.play();
+        });
       });
 
       const fontsReady = document.fonts?.ready ?? Promise.resolve();

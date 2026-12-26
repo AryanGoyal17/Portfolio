@@ -311,6 +311,7 @@ function Navbar() {
           >
             <DetectionFrame
               variant="block"
+              data-intro-target=""
               className="text-mono-label text-accent flex size-9.5 items-center justify-center"
             >
               {site.shortName}

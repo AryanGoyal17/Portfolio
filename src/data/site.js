@@ -42,6 +42,15 @@ export const site = {
     },
     { type: 'text', text: '.' },
   ],
+  // Opening animation, once per tab. The logo is locked with the tag "{tag} {confidence}"; the
+  // component adds the climbing number after `scanning` and " →" after `skip`.
+  opening: {
+    scanning: 'scanning',
+    found: 'found',
+    skip: 'Skip',
+    tag: 'aryan',
+    confidence: 0.99,
+  },
   hero: {
     primaryCta: 'View work',
     resumeCta: 'Résumé (PDF)',
