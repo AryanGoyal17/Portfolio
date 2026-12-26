@@ -61,11 +61,12 @@ function Footer() {
  * @param {object} props
  * @param {(question: string) => void} props.onAsk
  * @param {(href: string) => void} props.onGo          Closes, then follows a link on the page.
+ * @param {() => void} props.onDetect                  Closes, then starts detection mode.
  * @param {(action: () => void) => void} props.closeThen Closes, then runs the action.
  * @param {(message: string) => void} props.onAnnounce  Tells screen readers.
  * @param {() => void} props.onClose
  */
-function SearchView({ onAsk, onGo, closeThen, onAnnounce, onClose }) {
+function SearchView({ onAsk, onGo, onDetect, closeThen, onAnnounce, onClose }) {
   const { theme } = useTheme();
   const switchTheme = useThemeSwitch();
   const inputRef = useRef(null);
@@ -97,6 +98,7 @@ function SearchView({ onAsk, onGo, closeThen, onAnnounce, onClose }) {
     if (type === 'ask') onAsk(text);
     if (type === 'go') onGo(href);
     if (type === 'theme') closeThen(() => switchTheme());
+    if (type === 'detect') onDetect();
     if (type === 'copy') copyText(text);
     if (type === 'tab') {
       // Right away: browsers allow a new tab only as a direct answer to a click or key.

@@ -12,7 +12,10 @@ import { site } from '@/data/site.js';
 function QuickFacts() {
   return (
     <Container as="section" aria-label="Quick facts" className="pb-12 lg:pb-18">
-      <dl className="grid grid-cols-1 overflow-hidden rounded-lg border border-border sm:grid-cols-2 lg:grid-cols-5">
+      <dl
+        data-detect="facts"
+        className="grid grid-cols-1 overflow-hidden rounded-lg border border-border sm:grid-cols-2 lg:grid-cols-5"
+      >
         {site.facts.map((fact) => (
           <div
             key={fact.label}

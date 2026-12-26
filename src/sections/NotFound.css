@@ -1,0 +1,26 @@
+/*
+ * 404 page: where the candidate boxes and the scan line sit in the scan panel. The panel's own
+ * look comes from hero/ScanViewport.css. Geometry follows
+ * docs/design/reference/part-2/not-found.html.
+ */
+
+@layer components {
+  /* Candidate boxes, in the order of site.notFound.scan.candidates. */
+  .not-found__candidate--0 {
+    left: 12%;
+    top: 26%;
+    width: 34%;
+    height: 40%;
+  }
+
+  .not-found__candidate--1 {
+    right: 12%;
+    top: 46%;
+    width: 26%;
+    height: 28%;
+  }
+
+  .not-found__line {
+    top: 82%;
+  }
+}

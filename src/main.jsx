@@ -5,6 +5,7 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import '@/styles/index.css';
 import { ThemeProvider } from '@/context/ThemeContext.jsx';
+import { showConsoleNote } from '@/lib/consoleNote.js';
 import App from '@/App.jsx';
 
 let page = <App />;
@@ -25,3 +26,5 @@ createRoot(document.getElementById('root')).render(
     <ThemeProvider>{page}</ThemeProvider>
   </StrictMode>,
 );
+
+showConsoleNote();

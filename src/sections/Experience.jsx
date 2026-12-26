@@ -48,7 +48,10 @@ function TimelineItem({ item, last }) {
 /** Side panel: education, awards and certificates, and the full résumé link. */
 function EducationPanel({ education, awards, resumeCta }) {
   return (
-    <div className="flex flex-col gap-4.5 rounded-lg border border-border bg-surface p-5">
+    <div
+      data-detect="education"
+      className="flex flex-col gap-4.5 rounded-lg border border-border bg-surface p-5"
+    >
       <div className="flex flex-col gap-1">
         <h3 className="text-heading-3 text-text">{education.title}</h3>
         <p className="text-body font-medium text-text">{education.degree}</p>

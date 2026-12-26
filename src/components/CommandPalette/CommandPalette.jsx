@@ -4,6 +4,7 @@ import VisuallyHidden from '@/components/VisuallyHidden/VisuallyHidden.jsx';
 import AskView from '@/components/CommandPalette/AskView.jsx';
 import SearchView from '@/components/CommandPalette/SearchView.jsx';
 import { site } from '@/data/site.js';
+import { useDetection } from '@/hooks/useDetection.js';
 import { replaceHash } from '@/hooks/useHash.js';
 import { askQuestion, getKnownAnswer } from '@/lib/ask/askQuestion.js';
 import { getFollowUps } from '@/lib/ask/followUps.js';
@@ -33,6 +34,22 @@ function follow(href) {
 }
 
 /**
+ * Runs an action that needs the page itself, once the palette is closed. A case study that is
+ * open under the palette is closed first, by going to the top of the page.
+ *
+ * @param {() => void} action
+ */
+function runOnPage(action) {
+  const openCaseStudy = document.querySelector('dialog[open]');
+  if (!openCaseStudy) {
+    action();
+    return;
+  }
+  openCaseStudy.addEventListener('close', action, { once: true });
+  window.location.assign('#top');
+}
+
+/**
  * The list, or the answer to a question. Only on the page while the palette is open, so every
  * opening starts with the list and an empty field.
  *
@@ -43,6 +60,7 @@ function follow(href) {
 function PaletteContent({ onClose, closeThen }) {
   const [asked, setAsked] = useState(null); // null: the list
   const [announcement, setAnnouncement] = useState('');
+  const detection = useDetection();
   const request = useRef(null); // AbortController of the latest question to the AI
 
   // Closing the palette takes this off the page.
@@ -50,6 +68,10 @@ function PaletteContent({ onClose, closeThen }) {
 
   function goTo(href) {
     closeThen(() => follow(href));
+  }
+
+  function runDetection() {
+    closeThen(() => runOnPage(detection.start));
   }
 
   /** @param {import('@/lib/ask/askQuestion.js').AskResult} result */
@@ -95,6 +117,7 @@ function PaletteContent({ onClose, closeThen }) {
         <SearchView
           onAsk={ask}
           onGo={goTo}
+          onDetect={runDetection}
           closeThen={closeThen}
           onAnnounce={setAnnouncement}
           onClose={onClose}

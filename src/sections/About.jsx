@@ -10,7 +10,7 @@ const TITLE_ID = 'about-title';
  */
 function NowPanel({ title, updated, items }) {
   return (
-    <div className="rounded-lg border border-border bg-surface">
+    <div data-detect="now" className="rounded-lg border border-border bg-surface">
       <div className="flex items-baseline justify-between gap-4 px-5 py-3.5">
         <h3 className="text-heading-3 text-text">{title}</h3>
         <span className="text-mono-s text-text-muted">{updated}</span>
@@ -46,7 +46,7 @@ function About() {
       <SectionHeader id={TITLE_ID} title={about.title} />
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,--spacing(160))_minmax(--spacing(95),1fr)] lg:items-start lg:gap-16">
-        <div className="flex max-w-160 flex-col gap-5">
+        <div data-detect="bio" className="flex max-w-160 flex-col gap-5">
           {about.paragraphs.map((paragraph, index) => (
             <p
               key={paragraph}

@@ -183,7 +183,12 @@ function Work() {
       className="flex flex-col gap-6 overflow-x-clip pb-16 lg:pb-24"
     >
       <SectionHeader id={TITLE_ID} title={site.work.title}>
-        <div role="group" aria-label={site.work.filterGroupLabel} className="flex flex-wrap gap-2">
+        <div
+          role="group"
+          aria-label={site.work.filterGroupLabel}
+          data-detect="filters"
+          className="flex flex-wrap gap-2"
+        >
           {filters.map((item) => (
             <Chip key={item.id} pressed={filter === item.id} onClick={() => selectFilter(item.id)}>
               {item.label}

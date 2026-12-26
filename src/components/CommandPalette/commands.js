@@ -11,8 +11,8 @@ import { getCaseStudyHash } from '@/sections/work/caseStudies.js';
 /**
  * @typedef {object} Command
  * @property {string} id
- * @property {'ask' | 'go' | 'tab' | 'copy' | 'theme'} type  Ask `text`, go to a place on this
- *   page, open a new tab, copy `text`, or switch the theme.
+ * @property {'ask' | 'go' | 'tab' | 'copy' | 'theme' | 'detect'} type  Ask `text`, go to a place
+ *   on this page, open a new tab, copy `text`, switch the theme, or start detection mode.
  * @property {string} label
  * @property {string} [hint]       Small text at the end of the row.
  * @property {string[]} [keywords] Also found by these words.
@@ -79,6 +79,9 @@ const doCommands = [
   { id: 'linkedin', type: 'tab', ...copy.linkedin, hint: copy.newTabHint, href: links.linkedin },
 ].filter(({ href, text }) => !isPlaceholder(href) && !isPlaceholder(text));
 
+/** @type {Command} */
+const detectionCommand = { id: 'detection', type: 'detect', ...copy.detection };
+
 /** "Ask: …" for what is typed, once it is long enough to be a question. */
 function getTypedQuestion(search) {
   const question = cleanQuestion(search);
@@ -103,7 +106,7 @@ function getCommandGroups(theme) {
   };
   return [
     { heading: copy.headings.go, commands: goCommands },
-    { heading: copy.headings.do, commands: [...doCommands, themeCommand] },
+    { heading: copy.headings.do, commands: [...doCommands, themeCommand, detectionCommand] },
   ];
 }
 

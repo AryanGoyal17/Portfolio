@@ -1,0 +1,7 @@
+@layer components {
+  /* Tag under the bottom-left corner, for boxes with no room above them. */
+  .detection-box--tag-below .detect-frame__tag {
+    top: calc(100% + 1px);
+    bottom: auto;
+  }
+}

@@ -212,12 +212,31 @@ export const site = {
     builtWith: 'Built with React, Vite and GSAP',
     // Link to the top of the page; the component appends " ↑".
     backToTop: 'Back to top',
-    // Short closing lines, one string each.
+    // Short closing lines, one string each. Every page load shows one, picked at random.
     lines: [
       'Trained on coffee and stack traces.',
       'No GPUs were harmed in this build.',
       'Loss went down. Mostly.',
     ],
+  },
+  // Note in the browser console of the live site; the address of the code (links.js) follows it.
+  consoleNote: 'Looking under the hood? The code is on GitHub:',
+  // 404 page, shown for addresses that do not exist (404.html, which also holds its title).
+  notFound: {
+    code: '404',
+    title: 'No page detected here.',
+    text: 'The link is old or has a typo. The model looked twice.',
+    homeCta: 'Go to the homepage',
+    workCta: 'See my work',
+    // Decorative scan panel next to the text: two weak guesses and nothing found.
+    scan: {
+      readoutLeft: 'scan 02/02',
+      readoutRight: 'objects: 0',
+      candidates: [
+        { tag: 'page', confidence: 0.04 },
+        { tag: 'typo', confidence: 0.58 },
+      ],
+    },
   },
   // Command palette (Ctrl K, or the search button in the navbar).
   palette: {
@@ -251,6 +270,12 @@ export const site = {
       toLight: 'Switch to light mode',
       toDark: 'Switch to dark mode',
       keywords: ['theme', 'dark', 'light'],
+    },
+    // Detection mode; its labels and its bar are in detection.js.
+    detection: {
+      label: 'Run detection on this page',
+      hint: 'try it',
+      keywords: ['easter egg', 'model', 'boxes'],
     },
     // Footer: what the arrow keys and Enter do, and that questions work too.
     moveHint: 'move',

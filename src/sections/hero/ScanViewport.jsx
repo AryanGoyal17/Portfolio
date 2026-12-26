@@ -14,6 +14,7 @@ function ScanViewport() {
     <div
       role="img"
       aria-label={scan.ariaLabel}
+      data-detect="scan"
       className="scan-viewport relative h-55 overflow-hidden rounded-lg border border-border lg:h-80"
     >
       <span

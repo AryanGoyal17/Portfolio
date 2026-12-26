@@ -1,5 +1,6 @@
 import Intro from '@/components/Intro/Intro.jsx';
 import SkipLink from '@/components/SkipLink/SkipLink.jsx';
+import { DetectionProvider } from '@/context/DetectionContext.jsx';
 import { PaletteProvider } from '@/context/PaletteContext.jsx';
 import { site } from '@/data/site.js';
 import { useInitialHash } from '@/hooks/useInitialHash.js';
@@ -17,24 +18,26 @@ function App() {
   useInitialHash();
 
   return (
-    <PaletteProvider>
-      <div id="top">
-        <SkipLink href="#main">{site.nav.skipLinkLabel}</SkipLink>
-        <Navbar />
-        {/* Focused only by the skip link; no ring around the whole page region. */}
-        <main id="main" tabIndex={-1} className="focus:outline-none">
-          <Hero />
-          <QuickFacts />
-          <Work />
-          <About />
-          <Skills />
-          <Experience />
-          <Contact />
-        </main>
-        <Footer />
-      </div>
-      <Intro />
-    </PaletteProvider>
+    <DetectionProvider>
+      <PaletteProvider>
+        <div id="top">
+          <SkipLink href="#main">{site.nav.skipLinkLabel}</SkipLink>
+          <Navbar />
+          {/* Focused only by the skip link; no ring around the whole page region. */}
+          <main id="main" tabIndex={-1} className="focus:outline-none">
+            <Hero />
+            <QuickFacts />
+            <Work />
+            <About />
+            <Skills />
+            <Experience />
+            <Contact />
+          </main>
+          <Footer />
+        </div>
+        <Intro />
+      </PaletteProvider>
+    </DetectionProvider>
   );
 }
 

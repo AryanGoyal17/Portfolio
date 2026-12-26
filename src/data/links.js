@@ -6,6 +6,8 @@
 export const links = {
   email: '[email]',
   github: 'https://github.com/AryanGoyal17',
+  // The code of this site, for the note in the browser console.
+  repo: 'https://github.com/AryanGoyal17/Portfolio',
   linkedin: 'https://www.linkedin.com/in/aryan-goyal17',
   resume: '/resume.pdf',
   codingProfiles: {

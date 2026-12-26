@@ -338,6 +338,7 @@ function Navbar() {
             <Button
               variant="secondary"
               size="sm"
+              data-detect="search"
               onClick={handleSearchClick}
               onPointerEnter={palette.preload}
               onFocus={palette.preload}

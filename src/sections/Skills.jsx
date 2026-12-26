@@ -114,11 +114,14 @@ function Skills() {
 
       {/* From lg the grid stretches the panel to the height of the card column. */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
-        <div className="relative aspect-4/3 overflow-hidden rounded-lg border border-border bg-surface-sunken lg:aspect-auto">
+        <div
+          data-detect="skill-space"
+          className="relative aspect-4/3 overflow-hidden rounded-lg border border-border bg-surface-sunken lg:aspect-auto"
+        >
           <SkillPanel lockedId={lockedId} sectionRef={sectionRef} />
         </div>
 
-        <ul className="flex flex-col gap-3">
+        <ul data-detect="skill-list" className="flex flex-col gap-3">
           {skillGroups.map((group) => (
             <SkillCard
               key={group.id}
