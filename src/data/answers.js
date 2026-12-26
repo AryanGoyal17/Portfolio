@@ -1,6 +1,7 @@
 // Prepared answers. Shown instantly when a suggested question is picked, and used as the
 // backup when the AI is unavailable. `sources` are ids from getSources() in lib/ask/knowledge.js.
-// `keywords` are matched against typed questions (lowercase, whole words).
+// `keywords` are matched against typed questions (lowercase, whole words). So an answer can appear
+// under a question it was not written for: never start one with "Yes" or "No".
 export const preparedAnswers = [
   {
     id: 'vision',
@@ -25,7 +26,7 @@ export const preparedAnswers = [
       'join',
     ],
     answer:
-      'Yes, he is looking for an ML or AI internship. The quickest way to ask about dates is email, and his résumé is one click away.',
+      'He is looking for an ML or AI internship. The quickest way to ask about dates is email, and his résumé is one click away.',
     sources: ['about', 'contact'],
     suggested: true,
   },
