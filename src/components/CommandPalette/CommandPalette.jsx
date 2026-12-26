@@ -5,8 +5,8 @@ import AskView from '@/components/CommandPalette/AskView.jsx';
 import SearchView from '@/components/CommandPalette/SearchView.jsx';
 import { site } from '@/data/site.js';
 import { replaceHash } from '@/hooks/useHash.js';
+import { askQuestion, getKnownAnswer } from '@/lib/ask/askQuestion.js';
 import { getFollowUps } from '@/lib/ask/followUps.js';
-import { findPreparedAnswer } from '@/lib/ask/prepared.js';
 import { getCaseStudyByHash } from '@/sections/work/caseStudies.js';
 import './CommandPalette.css';
 
@@ -32,17 +32,6 @@ function follow(href) {
   window.location.assign(href);
 }
 
-/** @returns {import('@/components/CommandPalette/AskView.jsx').Asked} */
-function answerQuestion(question) {
-  const prepared = findPreparedAnswer(question);
-  if (!prepared) {
-    const { fallback } = site.palette.ask;
-    return { question, answer: fallback, sources: [], followUps: [], kind: 'none' };
-  }
-  const { answer, sources } = prepared;
-  return { question, answer, sources, followUps: getFollowUps(prepared), kind: 'prepared' };
-}
-
 /**
  * The list, or the answer to a question. Only on the page while the palette is open, so every
  * opening starts with the list and an empty field.
@@ -54,19 +43,45 @@ function answerQuestion(question) {
 function PaletteContent({ onClose, closeThen }) {
   const [asked, setAsked] = useState(null); // null: the list
   const [announcement, setAnnouncement] = useState('');
+  const request = useRef(null); // AbortController of the latest question to the AI
+
+  // Closing the palette takes this off the page.
+  useEffect(() => () => request.current?.abort(), []);
 
   function goTo(href) {
     closeThen(() => follow(href));
   }
 
-  function ask(question) {
-    const next = answerQuestion(question);
-    setAsked(next);
+  /** @param {import('@/lib/ask/askQuestion.js').AskResult} result */
+  function showAnswer(question, result) {
+    setAsked({ question, ...result, followUps: getFollowUps(question, result) });
     // With the question, so that a second question with the same answer is announced too.
-    setAnnouncement(`${next.question} ${next.answer}`);
+    setAnnouncement(`${question} ${result.answer}`);
+  }
+
+  async function ask(question) {
+    // Already on its way.
+    if (asked?.kind === 'waiting' && asked.question === question) return;
+    request.current?.abort();
+
+    // Shown at once, without the waiting state in between.
+    const known = getKnownAnswer(question);
+    if (known) {
+      showAnswer(question, known);
+      return;
+    }
+
+    const controller = new AbortController();
+    request.current = controller;
+    setAsked({ question, kind: 'waiting' });
+    setAnnouncement(site.palette.ask.waiting);
+    const result = await askQuestion(question, controller.signal);
+    // Cancelled by a newer question, going back or closing.
+    if (!controller.signal.aborted) showAnswer(question, result);
   }
 
   function goBack() {
+    request.current?.abort();
     setAsked(null);
     setAnnouncement('');
   }

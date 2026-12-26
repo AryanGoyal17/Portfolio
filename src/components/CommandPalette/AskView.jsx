@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import Button from '@/components/Button/Button.jsx';
 import CloseButton from '@/components/CommandPalette/CloseButton.jsx';
+import Waiting from '@/components/CommandPalette/Waiting.jsx';
 import { focusInput } from '@/components/CommandPalette/focusInput.js';
 import { links } from '@/data/links.js';
 import { site } from '@/data/site.js';
@@ -11,6 +12,9 @@ import { isPlaceholder } from '@/lib/placeholder.js';
 
 const copy = site.palette.ask;
 const sources = getSources();
+
+/** Footer text by kind of answer. The other kinds have no footer. */
+const notes = { ai: copy.aiNote, prepared: copy.preparedNote };
 
 /** Link to the real Aryan: email, or LinkedIn until there is an address. */
 function ContactLink(props) {
@@ -56,21 +60,13 @@ function Sources({ ids, onGo }) {
   );
 }
 
-/**
- * The question and its answer.
- *
- * @param {object} props
- * @param {Asked} props.asked
- */
+/** The answer, always as plain text: it can come from the AI. */
 function Answer({ asked, onAsk, onGo }) {
-  const { question, answer, sources: sourceIds, followUps, kind } = asked;
+  const { answer, sources: sourceIds, followUps, kind } = asked;
 
   return (
-    <div className="flex flex-col items-start gap-4 px-5 py-6">
-      <h2 className="font-display text-text text-[18px] leading-6.5 font-bold wrap-anywhere">
-        {question}
-      </h2>
-      <p className="text-body text-text leading-[1.65]">{answer}</p>
+    <>
+      <p className="text-body text-text leading-[1.65] wrap-anywhere">{answer}</p>
       {kind === 'none' && <ContactLink variant="secondary" size="tap" />}
       <Sources ids={sourceIds} onGo={onGo} />
       {followUps.length > 0 && (
@@ -87,17 +83,18 @@ function Answer({ asked, onAsk, onGo }) {
           ))}
         </div>
       )}
-    </div>
+    </>
   );
 }
 
 /**
  * @typedef {object} Asked
  * @property {string} question
- * @property {string} answer
- * @property {string[]} sources    Ids from getSources().
- * @property {string[]} followUps  Other questions to offer.
- * @property {'prepared' | 'none'} kind  "none": nothing matched, `answer` says so.
+ * @property {'waiting' | 'ai' | 'prepared' | 'none'} kind  "waiting": no answer yet, and none of
+ *   the properties below. The others are those of AskResult in lib/ask/askQuestion.js.
+ * @property {string} [answer]
+ * @property {string[]} [sources]    Ids from getSources().
+ * @property {string[]} [followUps]  Other questions to offer.
  */
 
 /**
@@ -117,14 +114,16 @@ function AskView({ asked, onAsk, onBack, onGo, onClose }) {
   const [text, setText] = useState('');
   const inputRef = useRef(null);
 
-  // Also after a follow-up button, which leaves the page together with its answer.
-  useLayoutEffect(() => focusInput(inputRef.current), [asked]);
+  // Also after a follow-up button, which leaves the page together with its answer. Not when the
+  // answer arrives: that must not interrupt someone who is typing or has moved on.
+  useLayoutEffect(() => focusInput(inputRef.current), [asked.question]);
 
   function handleSubmit(event) {
     event.preventDefault();
     const question = cleanQuestion(text);
     if (!question) return;
     setText('');
+    focusInput(inputRef.current); // here too, for the same question a second time
     onAsk(question);
   }
 
@@ -181,13 +180,22 @@ function AskView({ asked, onAsk, onBack, onGo, onClose }) {
         key={asked.question}
         className="border-border col-span-full row-start-2 overflow-y-auto overscroll-contain border-t"
       >
-        <Answer asked={asked} onAsk={onAsk} onGo={onGo} />
+        <div className="flex flex-col items-start gap-4 px-5 py-6">
+          <h2 className="font-display text-text text-[18px] leading-6.5 font-bold wrap-anywhere">
+            {asked.question}
+          </h2>
+          {asked.kind === 'waiting' ? (
+            <Waiting />
+          ) : (
+            <Answer asked={asked} onAsk={onAsk} onGo={onGo} />
+          )}
+        </div>
       </div>
 
-      {asked.kind === 'prepared' && (
-        <div className="border-border text-body-s text-text-muted col-span-full row-start-3 flex flex-wrap items-center justify-between gap-x-4 px-5 py-3 sm:border-t">
-          <p>{copy.preparedNote}</p>
-          <ContactLink variant="text" className="-mr-1.5" />
+      {notes[asked.kind] && (
+        <div className="border-border text-body-s text-text-muted col-span-full row-start-3 flex flex-wrap items-center justify-between gap-x-4 px-5 py-3 sm:flex-nowrap sm:border-t">
+          <p className="text-balance">{notes[asked.kind]}</p>
+          <ContactLink variant="text" className="-mr-1.5 ml-auto shrink-0" />
         </div>
       )}
     </div>

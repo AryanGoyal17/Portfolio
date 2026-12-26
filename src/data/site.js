@@ -257,6 +257,10 @@ export const site = {
       submitLabel: 'Ask',
       // Before the links to the parts of the page an answer comes from.
       foundIn: 'found in',
+      // While the AI is answering.
+      waiting: 'Scanning the site…',
+      // Below an answer: where it comes from.
+      aiNote: "AI answer from this site's content, by Google Gemini. It can be wrong.",
       preparedNote: 'Prepared answer.',
       // Shown when no answer matches the question.
       fallback: "I can't answer that one right now.",
