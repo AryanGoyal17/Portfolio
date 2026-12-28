@@ -36,7 +36,7 @@ All text pairs pass 4.5:1 in both themes. In light mode the accent darkens to te
 
 ## Type
 
-- **Space Grotesk** (`display`) for headlines and titles. **Inter** (`sans`) for reading. **JetBrains Mono** (`mono`) for metadata and detection tags. All three load from Google Fonts with `display=swap`.
+- **Space Grotesk** (`display`) for headlines and titles. **Inter** (`sans`) for reading. **JetBrains Mono** (`mono`) for metadata and detection tags. All three are self-hosted with Fontsource, with `font-display: swap`.
 - Hero `display-xl` 56px on desktop, 32px below 640px. Body text never below 14px; detection tags never below 10px.
 - Line length for paragraphs: 60–75 characters (`max-width: 600px` for `body-l`).
 
