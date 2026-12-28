@@ -37,6 +37,12 @@
     scroll-margin-top: calc(var(--nav-height) + 16px);
   }
 
+  /* The same for what gets focus: going backwards with Shift+Tab, it must not stop behind the
+     navbar. Not in dialogs, which scroll by themselves. */
+  main :is(a, button):not(dialog *) {
+    scroll-margin-top: calc(var(--nav-height) + 16px);
+  }
+
   /* Project cards stop lower, so the detection tag above the card clears the navbar. */
   article[id] {
     scroll-margin-top: calc(var(--nav-height) + var(--space-5));

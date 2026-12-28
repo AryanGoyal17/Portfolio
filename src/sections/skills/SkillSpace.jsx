@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import DetectionFrame from '@/components/DetectionFrame/DetectionFrame.jsx';
 import { site } from '@/data/site.js';
 import { skillGroups } from '@/data/skills.js';
@@ -81,12 +81,14 @@ function SkillSpace({ lockedId, onReady, onFail }) {
   // Starts at the angle StaticSkillSpace is drawn at, so nothing jumps when this replaces it.
   const rotation = useRef({ x: TILT, y: REST_ANGLE + TURN });
   const drag = useRef(null);
+  // The scene once its shaders are built. Until then nothing is drawn and the canvas is empty.
+  const [preparedScene, setPreparedScene] = useState(null);
 
-  // Create the scene once; resize with the panel. A layout effect, so the first frame is drawn
-  // and the static picture removed before the browser paints: never both, never neither.
+  // Create the scene once.
   useLayoutEffect(() => {
     const root = rootRef.current;
     const canvas = canvasRef.current;
+    let disposed = false;
     let scene;
     try {
       scene = createSkillScene(canvas, skillGroups, (boxes) =>
@@ -99,24 +101,35 @@ function SkillSpace({ lockedId, onReady, onFail }) {
     sceneRef.current = scene;
     scene.setRotation(rotation.current.x, rotation.current.y);
     scene.setLook(lockedRef.current, readColors);
-    const { width, height } = root.getBoundingClientRect();
-    scene.setSize(width, height);
-    onReady?.();
+    scene.prepare().then(() => {
+      if (!disposed) setPreparedScene(scene);
+    });
 
     // The browser can take the context back (common on phones); the canvas is then empty.
     const handleContextLost = () => onFail?.();
     canvas.addEventListener('webglcontextlost', handleContextLost);
-    const observer = new ResizeObserver(([entry]) => {
-      scene.setSize(entry.contentRect.width, entry.contentRect.height);
-    });
-    observer.observe(root);
     return () => {
-      observer.disconnect();
+      disposed = true;
       canvas.removeEventListener('webglcontextlost', handleContextLost);
       scene.dispose();
       sceneRef.current = null;
     };
-  }, [onReady, onFail]);
+  }, [onFail]);
+
+  // Draw the first frame; resize with the panel. A layout effect, so the frame is drawn and the
+  // static picture removed before the browser paints: never both, never neither.
+  useLayoutEffect(() => {
+    if (!preparedScene) return undefined;
+    const root = rootRef.current;
+    const { width, height } = root.getBoundingClientRect();
+    preparedScene.setSize(width, height);
+    onReady?.();
+    const observer = new ResizeObserver(([entry]) => {
+      preparedScene.setSize(entry.contentRect.width, entry.contentRect.height);
+    });
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, [preparedScene, onReady]);
 
   // Colours come from the CSS variables, so they are read again when the theme changes.
   useLayoutEffect(() => {

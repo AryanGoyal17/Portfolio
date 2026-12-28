@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aryan Goyal — AI/ML Portfolio</title>
+    <title>Aryan Goyal - AI &amp; Data Science student</title>
     <meta
       name="description"
       content="Aryan Goyal — AI &amp; Data Science student building ML systems. [description]"
@@ -28,6 +28,56 @@
       })();
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Site URL: change in 8 places at launch: 5 in this file (canonical, og:url, og:image,
+         twitter:image, "url" in the JSON-LD), 1 in public/robots.txt, 1 in public/sitemap.xml,
+         1 in README.md. -->
+    <link rel="canonical" href="https://portfolio-aryan-swart.vercel.app/" />
+    <!-- Share card (LinkedIn, WhatsApp, X). These sites do not run the page's JS, so the text is
+         here and not in src/data; its facts come from src/data/site.js. X takes the title and the
+         description from the og: tags. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://portfolio-aryan-swart.vercel.app/" />
+    <meta property="og:title" content="Aryan Goyal - AI &amp; Data Science student" />
+    <meta
+      property="og:description"
+      content="AI &amp; Data Science student at Thapar. First-author EEG research, detection for a rescue drone and shipped web platforms."
+    />
+    <meta property="og:image" content="https://portfolio-aryan-swart.vercel.app/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Aryan Goyal, AI &amp; Data Science student. EEG research, computer vision, web platforms. The name is framed by a detection box tagged person 0.99."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://portfolio-aryan-swart.vercel.app/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Aryan Goyal, AI &amp; Data Science student. EEG research, computer vision, web platforms. The name is framed by a detection box tagged person 0.99."
+    />
+    <!-- Who the page is about, for search engines. Same facts as src/data (site.js, links.js). -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Aryan Goyal",
+        "url": "https://portfolio-aryan-swart.vercel.app/",
+        "sameAs": ["https://github.com/AryanGoyal17", "https://www.linkedin.com/in/aryan-goyal17"],
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "Thapar Institute, Patiala"
+        },
+        "knowsAbout": [
+          "Machine learning",
+          "Computer vision",
+          "EEG decoding",
+          "Python",
+          "PyTorch",
+          "React"
+        ]
+      }
+    </script>
     <!-- Font preloads. The page is rendered by JS, so without these the browser only finds
          the fonts after the bundle has run. Variable files: one file covers every weight.
          Latin subset only (the only one the page uses). Display = headline; sans = most text

@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import Button from '@/components/Button/Button.jsx';
 import DetectionFrame from '@/components/DetectionFrame/DetectionFrame.jsx';
 import VisuallyHidden from '@/components/VisuallyHidden/VisuallyHidden.jsx';
@@ -12,8 +12,9 @@ import './ProjectTable.css';
 const PENDING_HREF = '#';
 
 const HEAD_CELL = 'text-mono-s text-text-muted h-11 px-4 text-left';
-// 60px rows from sm. Below sm the row is a grid with its own padding.
-const CELL = 'sm:h-15 sm:px-4';
+// 60px rows from sm, taller (never tighter) when a name wraps. Below sm the row is a grid with
+// its own padding.
+const CELL = 'sm:h-15 sm:px-4 sm:py-2';
 
 /** Body cell. The role is explicit for the stacked layout, see ProjectTable. */
 function Cell({ className, children }) {
@@ -95,6 +96,9 @@ function ProjectRow({ project }) {
 function ProjectTable({ id, open, projects }) {
   const { tableHeadings: headings, allProjectsLabel } = site.work;
   const panelRef = useRef(null);
+  // Hidden from the first render on, not only once the effect below runs: the browser would lay
+  // out every row while the page loads, for nothing. After that GSAP is in charge of it.
+  const [startStyle] = useState(open ? undefined : { display: 'none' });
   const wasOpen = useRef(open);
   const reducedMotion = useReducedMotion();
 
@@ -104,6 +108,7 @@ function ProjectTable({ id, open, projects }) {
       const panel = panelRef.current;
       const toggled = wasOpen.current !== open;
       wasOpen.current = open;
+      if (!open && !toggled) return; // Closed and staying closed.
 
       function settle() {
         gsap.set(panel, { display: open ? 'block' : 'none', height: 'auto' });
@@ -132,7 +137,7 @@ function ProjectTable({ id, open, projects }) {
   );
 
   return (
-    <div ref={panelRef} id={id} inert={!open} className="overflow-hidden">
+    <div ref={panelRef} id={id} inert={!open} className="overflow-hidden" style={startStyle}>
       {/* Padding, not a margin on the panel, so the gap grows together with the height. */}
       <div className="pt-5">
         <div className="bg-surface border-border relative overflow-hidden rounded-lg border">

@@ -109,8 +109,8 @@ function PaletteContent({ onClose, closeThen }) {
   }
 
   return (
-    // Max height: 120px above and 24px below stay free, the view scrolls.
-    <div className="bg-surface border-border-strong flex h-dvh flex-col overflow-hidden sm:h-auto sm:max-h-[calc(100dvh-(--spacing(36)))] sm:rounded-lg sm:border">
+    // Max height: the space above and 24px below stay free, the view scrolls.
+    <div className="bg-surface border-border-strong flex h-dvh flex-col overflow-hidden sm:h-auto sm:max-h-[calc(100dvh-var(--palette-top)-(--spacing(6)))] sm:rounded-lg sm:border">
       {asked ? (
         <AskView asked={asked} onAsk={ask} onBack={goBack} onGo={goTo} onClose={onClose} />
       ) : (
@@ -130,6 +130,11 @@ function PaletteContent({ onClose, closeThen }) {
     </div>
   );
 }
+
+/** Space above the palette: 120px, or 16px on short screens (such as a laptop at 200% zoom), where
+ *  120px would leave the list hardly any room. */
+const PALETTE_TOP =
+  '[--palette-top:--spacing(30)] [@media(height<30rem)]:[--palette-top:--spacing(4)]';
 
 /**
  * Command palette: search, actions and questions in a dialog, 120px from the top; full screen
@@ -162,7 +167,7 @@ function CommandPalette({ open, onClose }) {
       open={open}
       onClose={onClose}
       label={site.palette.label}
-      className="shadow-overlay w-full max-w-160 sm:top-30 sm:w-[calc(100%-2*var(--space-4))] sm:rounded-lg"
+      className={`shadow-overlay w-full max-w-160 sm:top-(--palette-top) sm:w-[calc(100%-2*var(--space-4))] sm:rounded-lg ${PALETTE_TOP}`}
     >
       <PaletteContent onClose={onClose} closeThen={closeThen} />
     </Dialog>

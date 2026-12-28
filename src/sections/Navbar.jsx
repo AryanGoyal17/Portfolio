@@ -245,15 +245,14 @@ function useMobileMenu({ buttonRef, sheetRef, paletteOpen }) {
     };
   }, [open, sheetRef, buttonRef]);
 
-  // After a link closes the menu: scroll to its section once the lock is released. This
-  // effect runs after the lock's cleanup and after focus has gone back to the menu button.
-  // scrollIntoView follows the CSS scroll-behavior (smooth, or instant under reduced motion).
+  // After a link closes the menu: follow it once the lock is released. This effect runs after
+  // the lock's cleanup and after focus has gone back to the menu button. A real navigation, not
+  // only scrolling: the next Tab then starts from the section instead of the menu button.
   useEffect(() => {
     if (open || !pendingHref.current) return;
     const href = pendingHref.current;
     pendingHref.current = null;
-    window.history.pushState(null, '', href);
-    document.getElementById(href.slice(1))?.scrollIntoView();
+    window.location.assign(href);
   }, [open]);
 
   // Close when the window grows to lg (the sheet and button are hidden there).
@@ -342,19 +341,18 @@ function Navbar() {
               onClick={handleSearchClick}
               onPointerEnter={palette.preload}
               onFocus={palette.preload}
-              aria-label={nav.searchAriaLabel}
               aria-keyshortcuts="Control+K Meta+K"
               className="text-mono-label max-lg:h-11 max-lg:min-w-11 max-lg:px-2 lg:px-3"
             >
               {/* Below lg only the shortcut, or an icon where it is no use (touch screens) or
-                  "Ctrl K" has no room (below sm). */}
+                  "Ctrl K" has no room (below sm). The word stays for screen readers. */}
               <Search
                 size={18}
                 strokeWidth={1.75}
                 aria-hidden="true"
                 className="sm:pointer-fine:hidden lg:hidden"
               />
-              <span className="hidden lg:inline">{nav.searchLabel}</span>
+              <span className="max-lg:sr-only">{nav.searchLabel}</span>
               <Kbd
                 accent
                 className="max-lg:text-mono-label max-lg:border-0 max-lg:px-0 max-sm:hidden max-lg:not-pointer-fine:hidden"

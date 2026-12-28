@@ -1,0 +1,7 @@
+# Crawlers may read everything. Until launch, the noindex tag in index.html keeps the page out of
+# search results; blocking crawlers here would stop them from seeing that tag.
+User-agent: *
+Allow: /
+
+# Site URL: change in 8 places at launch (all listed in index.html)
+Sitemap: https://portfolio-aryan-swart.vercel.app/sitemap.xml

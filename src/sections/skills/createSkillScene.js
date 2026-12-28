@@ -117,6 +117,12 @@ export function createSkillScene(canvas, groups, onRender) {
   }
 
   return {
+    /**
+     * Builds the shaders in the background; wait for it before the first setSize. Drawing
+     * without them makes the browser build them at once, which freezes scrolling on the page.
+     * @returns {Promise<unknown>}
+     */
+    prepare: () => renderer.compileAsync(scene, camera),
     setRotation(x, y) {
       if (cube.rotation.x === x && cube.rotation.y === y) return;
       cube.rotation.set(x, y, 0);

@@ -16,7 +16,7 @@ const SWEEP_OPACITY = 0.3;
 /** Rise of each detection-log row as it fades in, in px. */
 const ROW_RISE = 8;
 /** Inline styles the timeline writes; cleared at the end so the CSS final state takes over. */
-const ANIMATED_PROPS = 'opacity,transform,top';
+const ANIMATED_PROPS = 'opacity,transform';
 
 /**
  * Hero scan motion (docs/design-spec.md section 3, docs/design/reference/scan-storyboard.png).
@@ -24,12 +24,12 @@ const ANIMATED_PROPS = 'opacity,transform,top';
  * Plays once per session, after fonts are ready and the opening animation is over, unless
  * reduced motion is on. Initial states are set only here, so without JS, on a revisit or with
  * reduced motion the static final design shows. Only lines, brackets, tags, candidate boxes and
- * log rows move; text never hides. Elements are found by data attributes inside `scopeRef`:
+ * log rows move, by transform and opacity, so no frame needs a new layout; text never hides. Elements are found by data attributes inside `scopeRef`:
  * data-scan-text (text column), data-scan-line, data-candidate, data-target,
  * data-highlight (intro frames), data-log-row.
  *
- * Timeline (~2.2s): scan line 0% → 100% (DUR.scan) with a faint line over the text column and
- * candidate flicker; line settles at 74%; target locks; the three highlights lock 0.15s apart,
+ * Timeline (~2.2s): scan line top → bottom (DUR.scan) with a faint line over the text column and
+ * candidate flicker; line settles at its place in the CSS; target locks; the three highlights lock 0.15s apart,
  * each tag counting up to its confidence, with its detection-log row rising in.
  *
  * @param {React.RefObject<HTMLElement>} scopeRef The hero section.
@@ -93,8 +93,10 @@ export function useHeroScan(scopeRef) {
         }
 
         // Initial states.
-        gsap.set(scanLine, { top: '0%' });
-        if (sweep) gsap.set(sweep, { top: '0%', opacity: SWEEP_OPACITY });
+        const lineRest = scanLine.offsetTop;
+        const lineEnd = scanLine.offsetParent.clientHeight - lineRest;
+        gsap.set(scanLine, { y: -lineRest });
+        if (sweep) gsap.set(sweep, { y: 0, opacity: SWEEP_OPACITY });
         gsap.set(candidates, { opacity: 0 });
         gsap.set(brackets, { opacity: 0, scale: 1.15 });
         gsap.set(tags, { opacity: 0 });
@@ -118,7 +120,7 @@ export function useHeroScan(scopeRef) {
           tl.to(
             sweep,
             {
-              top: '100%',
+              y: textColumn.clientHeight,
               duration: DUR.scan,
               ease: EASE.standard,
               onComplete: () => {
@@ -129,7 +131,7 @@ export function useHeroScan(scopeRef) {
             0,
           );
         }
-        tl.to(scanLine, { top: '100%', duration: DUR.scan, ease: EASE.standard }, 0)
+        tl.to(scanLine, { y: lineEnd, duration: DUR.scan, ease: EASE.standard }, 0)
           .to(
             candidates,
             {
@@ -139,7 +141,7 @@ export function useHeroScan(scopeRef) {
             },
             0,
           )
-          .to(scanLine, { top: '74%', duration: DUR.fast, ease: EASE.standard }, DUR.scan);
+          .to(scanLine, { y: 0, duration: DUR.fast, ease: EASE.standard }, DUR.scan);
 
         // b. Lock: target first, then each highlight; log rows follow the highlights.
         const lockStart = DUR.scan + DUR.fast;

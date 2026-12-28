@@ -1,7 +1,8 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useId, useRef, useState } from 'react';
 import Button from '@/components/Button/Button.jsx';
 import Chip from '@/components/Chip/Chip.jsx';
 import Container from '@/components/Container/Container.jsx';
+import ErrorBoundary from '@/components/ErrorBoundary/ErrorBoundary.jsx';
 import ProjectCard from '@/components/ProjectCard/ProjectCard.jsx';
 import SectionHeader from '@/components/SectionHeader/SectionHeader.jsx';
 import VisuallyHidden from '@/components/VisuallyHidden/VisuallyHidden.jsx';
@@ -10,9 +11,16 @@ import { featuredProjects, filters, projectCount, projects } from '@/data/projec
 import { useReducedMotion } from '@/hooks/useReducedMotion.js';
 import { Flip, gsap, useGSAP } from '@/lib/gsap.js';
 import { DUR, EASE } from '@/lib/motion.js';
-import CaseStudy from '@/sections/work/CaseStudy.jsx';
 import ProjectTable from '@/sections/work/ProjectTable.jsx';
 import { useCaseStudyAddress } from '@/sections/work/useCaseStudyAddress.js';
+
+const loadCaseStudy = () => import('@/sections/work/CaseStudy.jsx');
+const CaseStudy = lazy(loadCaseStudy);
+
+/** Downloads the case study view ahead of opening it. Failing is fine: opening tries again. */
+function preloadCaseStudy(event) {
+  if (event.target.closest?.('a[href^="#case-"]')) loadCaseStudy().catch(() => {});
+}
 
 const TITLE_ID = 'work-title';
 const DEFAULT_FILTER = 'all';
@@ -64,6 +72,10 @@ function Work() {
   const [status, setStatus] = useState('');
   const [listOpen, setListOpen] = useState(isListHash);
   const caseStudy = useCaseStudyAddress();
+  // Stays true after the first open: the dialog has to be on the page to close properly and give
+  // focus back.
+  const [caseStudyMounted, setCaseStudyMounted] = useState(false);
+  if (caseStudy.project && !caseStudyMounted) setCaseStudyMounted(true);
   const tableId = useId();
   const reducedMotion = useReducedMotion();
   const gridRef = useRef(null);
@@ -84,6 +96,16 @@ function Work() {
     });
     return () => {
       cancelled = true;
+    };
+  }, []);
+
+  // Case study links are in several sections. pointerover also comes at the start of a tap.
+  useEffect(() => {
+    document.addEventListener('pointerover', preloadCaseStudy);
+    document.addEventListener('focusin', preloadCaseStudy);
+    return () => {
+      document.removeEventListener('pointerover', preloadCaseStudy);
+      document.removeEventListener('focusin', preloadCaseStudy);
     };
   }, []);
 
@@ -229,7 +251,13 @@ function Work() {
         />
       </div>
 
-      <CaseStudy project={caseStudy.project} onClose={caseStudy.close} />
+      {caseStudyMounted && (
+        <ErrorBoundary onError={caseStudy.close}>
+          <Suspense fallback={null}>
+            <CaseStudy project={caseStudy.project} onClose={caseStudy.close} />
+          </Suspense>
+        </ErrorBoundary>
+      )}
     </Container>
   );
 }

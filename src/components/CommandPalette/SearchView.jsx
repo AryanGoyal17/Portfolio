@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Command } from 'cmdk';
+import { Command, useCommandState } from 'cmdk';
 import { Search } from 'lucide-react';
 import DetectionFrame from '@/components/DetectionFrame/DetectionFrame.jsx';
 import Kbd from '@/components/Kbd/Kbd.jsx';
@@ -21,6 +21,27 @@ function keepInputFocus(event) {
   event.preventDefault();
 }
 
+/**
+ * Tells screen readers which row is selected. cmdk does this too, but looks for the row before
+ * the list has changed: on opening it names none, and while typing one that is gone. Renders
+ * nothing; it is a component because useCommandState only works inside <Command>.
+ */
+function SelectedRow({ inputRef }) {
+  // Only watched, not used: with each change, cmdk may have written its own answer again.
+  useCommandState((state) => state.value);
+  useCommandState((state) => state.selectedItemId);
+
+  useEffect(() => {
+    const input = inputRef.current;
+    const list = document.getElementById(input.getAttribute('aria-controls'));
+    const row = list?.querySelector('[role="option"][aria-selected="true"]');
+    if (row) input.setAttribute('aria-activedescendant', row.id);
+    else input.removeAttribute('aria-activedescendant');
+  });
+
+  return null;
+}
+
 /** One result. cmdk marks the selected one (arrow keys or pointer) with data-selected. */
 function Row({ id, label, hint, onSelect }) {
   return (
@@ -28,14 +49,15 @@ function Row({ id, label, hint, onSelect }) {
       value={id}
       onSelect={onSelect}
       onMouseDown={keepInputFocus}
-      className="group text-body text-text data-[selected=true]:bg-surface-raised relative flex h-(--tap-min) cursor-pointer items-center justify-between gap-3 px-3"
+      className="group text-body text-text data-[selected=true]:bg-surface-raised relative flex min-h-(--tap-min) cursor-pointer items-center justify-between gap-3 px-3 py-2.5"
     >
       <DetectionFrame
         variant="block"
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 hidden group-data-[selected=true]:block"
       />
-      <span className="truncate">{label}</span>
+      {/* One line, as in the mockup; phones are too narrow for some questions, so two there. */}
+      <span className="max-sm:line-clamp-2 sm:truncate">{label}</span>
       {hint && <span className="text-mono-s text-text-muted shrink-0">{hint}</span>}
     </Command.Item>
   );
@@ -82,6 +104,11 @@ function SearchView({ onAsk, onGo, onDetect, closeThen, onAnnounce, onClose }) {
     const timer = setTimeout(onClose, COPIED_TIME);
     return () => clearTimeout(timer);
   }, [copyResult, onClose]);
+
+  function handleSearch(text) {
+    setSearch(text);
+    onAnnounce(findCommands(theme, text).length === 0 ? copy.noResults : '');
+  }
 
   async function copyText(text) {
     try {
@@ -134,11 +161,12 @@ function SearchView({ onAsk, onGo, onDetect, closeThen, onAnnounce, onClose }) {
         <Command.Input
           ref={inputRef}
           data-autofocus
-          onValueChange={setSearch}
+          onValueChange={handleSearch}
           maxLength={QUESTION_LENGTH.max}
           placeholder={copy.placeholder}
           className="text-body-l text-text placeholder:text-text-muted min-w-0 flex-1 bg-transparent focus:outline-none"
         />
+        <SelectedRow inputRef={inputRef} />
         <CloseButton onClose={onClose} />
       </div>
       <Command.List

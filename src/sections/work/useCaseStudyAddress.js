@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { replaceHash, useHash } from '@/hooks/useHash.js';
 import { getCaseStudyByHash } from '@/sections/work/caseStudies.js';
 
@@ -26,6 +26,35 @@ export function useCaseStudyAddress() {
   const project = getCaseStudyByHash(hash);
   const isPageLoad = useRef(true);
   const goingBack = useRef(false);
+  const cameFrom = useRef(null);
+  const isOpen = project !== null;
+
+  // Where the reader was. A layout effect, so it runs before the dialog takes focus.
+  useLayoutEffect(() => {
+    if (!isOpen || isPageLoad.current) return;
+    cameFrom.current = {
+      top: window.scrollY,
+      element: document.activeElement,
+      entryIndex: window.navigation?.currentEntry?.index,
+    };
+  }, [isOpen]);
+
+  // Going back restores the scroll position and the dialog gives focus back, but Chrome can then
+  // follow the address it went back to as if it were a link: from "#work" it scrolls to the
+  // section and drops focus. This event comes after that, so put both right again. Only for
+  // going back: a link in the palette also closes a case study, and leads somewhere else.
+  useEffect(() => {
+    function handleHashChange() {
+      const place = cameFrom.current;
+      if (!place || getCaseStudyByHash(window.location.hash)) return;
+      cameFrom.current = null;
+      if (!(window.navigation?.currentEntry?.index < place.entryIndex)) return;
+      window.scrollTo({ top: place.top, behavior: 'instant' });
+      place.element?.focus({ preventScroll: true });
+    }
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
 
   useEffect(() => {
     const mark = isPageLoad.current ? ARRIVED_ON : OPENED_HERE;
@@ -38,9 +67,11 @@ export function useCaseStudyAddress() {
   }, [hash]);
 
   // The dialog gives focus back to whatever had it before opening. Safari does not focus a link
-  // when it is clicked, so do it here.
+  // when it is clicked, so do it here. Not for links that handle the click themselves: "Next
+  // project" moves focus to the new title.
   useEffect(() => {
     function handleClick(event) {
+      if (event.defaultPrevented) return;
       event.target.closest?.('a[href^="#case-"]')?.focus({ preventScroll: true });
     }
     document.addEventListener('click', handleClick);

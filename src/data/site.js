@@ -79,7 +79,6 @@ export const site = {
   nav: {
     homeLabel: 'Aryan Goyal — home',
     searchLabel: 'Search',
-    searchAriaLabel: 'Open search',
     resumeLabel: 'Résumé',
     menuLabel: 'Menu',
     mainNavLabel: 'Main',

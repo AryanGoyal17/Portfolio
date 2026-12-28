@@ -1,4 +1,4 @@
-import { lazy, StrictMode, Suspense } from 'react';
+import { lazy, startTransition, StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/inter';
@@ -21,10 +21,14 @@ if (import.meta.env.DEV && new URLSearchParams(window.location.search).has('toke
   );
 }
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <ThemeProvider>{page}</ThemeProvider>
-  </StrictMode>,
-);
+// As a transition, React builds the page in slices of a few ms instead of one long block, so a
+// slow phone can already react to the reader. It still appears all at once.
+startTransition(() => {
+  createRoot(document.getElementById('root')).render(
+    <StrictMode>
+      <ThemeProvider>{page}</ThemeProvider>
+    </StrictMode>,
+  );
+});
 
 showConsoleNote();
